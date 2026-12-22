@@ -1,0 +1,401 @@
+{
+  "paths": [
+    {
+      "id": "bool",
+      "title": "Sant och falskt",
+      "about": "Villkor och logik. Behövs i nästan alla andra stigar.",
+      "levels": [
+        {
+          "title": "Jämföra",
+          "requires": [],
+          "steps": [
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(7 != 7)", "answer": "False", "explain": "`!=` betyder inte lika med, och 7 är lika med 7."},
+            {"type": "choice", "prompt": "Vilken jämförelse är sann?", "options": ["3 < 3", "3 <= 3", "3 > 3"], "answer": 1, "explain": "`<=` är sant även när talen är lika."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "a = 5\nb = 8\nprint(a < b)", "answer": "True", "explain": "5 är mindre än 8."},
+            {"type": "fill", "prompt": "Fyll i så att resultatet blir `True`.", "code": "print(10 ___ 10)", "accept": ["==", ">=", "<="], "explain": "`==` är sant när värdena är lika. Även `>=` och `<=` fungerar här."},
+            {"type": "code", "prompt": "Skriv ut om `ålder` är minst 18.", "starter": "ålder = 18\n", "solution": "ålder = 18\nprint(ålder >= 18)", "hint": "Minst 18 betyder 18 eller mer, alltså `>=`.", "stdout": "True", "requires": [">="]}
+          ]
+        },
+        {
+          "title": "and och or",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Kombinera villkor", "text": "Med `and` måste båda delarna vara sanna. Med `or` räcker det att en av dem är sann.", "code": "print(True and False)\nprint(True or False)", "output": "False\nTrue"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "regn = True\nparaply = False\nprint(regn and paraply)", "answer": "False", "explain": "Båda måste vara sanna, men `paraply` är falskt."},
+            {"type": "choice", "prompt": "När är `a or b` falskt?", "options": ["När båda är falska", "När en av dem är falsk", "Aldrig"], "answer": 0, "explain": "Det räcker att en är sann för att `or` ska bli sant."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "dag = \"lördag\"\nprint(dag == \"lördag\" or dag == \"söndag\")", "answer": "True", "explain": "Den första jämförelsen är sann, och det räcker."},
+            {"type": "code", "prompt": "Skriv ut om `tal` ligger mellan 1 och 10. Använd `and`.", "starter": "tal = 7\n", "solution": "tal = 7\nprint(tal >= 1 and tal <= 10)", "hint": "Skriv två jämförelser med `and` emellan.", "stdout": "True", "requires": [" and "]}
+          ]
+        },
+        {
+          "title": "not och in",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Vänd på svaret och leta", "text": "`not` vänder sant till falskt och tvärtom. `in` kollar om något finns i en lista eller text.", "code": "print(not False)\nprint(3 in [1, 2, 3])", "output": "True\nTrue"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(not 5 > 3)", "answer": "False", "explain": "5 > 3 är sant, och `not` vänder det till falskt."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(\"z\" in \"katt\")", "answer": "False", "explain": "Bokstaven z finns inte i ordet katt."},
+            {"type": "fill", "prompt": "Texten ska skrivas ut när `klar` är falskt.", "code": "klar = False\nif ___ klar:\n    print(\"Fortsätt\")", "accept": ["not"], "explain": "`not klar` är sant när `klar` är falskt."},
+            {"type": "code", "prompt": "Skriv ut om \"Kim\" finns i listan. Använd `in`.", "starter": "namn = [\"Ada\", \"Kim\"]\n", "solution": "namn = [\"Ada\", \"Kim\"]\nprint(\"Kim\" in namn)", "hint": "Mönstret är `värde in lista`.", "stdout": "True", "requires": [" in "]}
+          ]
+        },
+        {
+          "title": "Funktioner som svarar ja eller nej",
+          "requires": ["funktioner-2"],
+          "steps": [
+            {"type": "info", "title": "Returnera en jämförelse", "text": "En jämförelse är redan `True` eller `False`. Därför kan du returnera den direkt.", "code": "def är_vuxen(ålder):\n    return ålder >= 18\n\nprint(är_vuxen(20))", "output": "True"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def är_stor(tal):\n    return tal > 10\n\nprint(är_stor(3))", "answer": "False", "explain": "3 är inte större än 10."},
+            {"type": "choice", "prompt": "Vad är ett kortare sätt att skriva samma sak?", "code": "def stor(x):\n    if x > 5:\n        return True\n    else:\n        return False", "options": ["return x > 5", "return x", "return True"], "answer": 0, "explain": "`x > 5` är redan `True` eller `False`."},
+            {"type": "order", "prompt": "Bygg ett program som skriver ut om 4 är jämnt.", "lines": ["def jämn(n):", "    return n % 2 == 0", "print(jämn(4))"], "explain": "Funktionen måste finnas innan den anropas."},
+            {"type": "code", "prompt": "Skriv `får_åka(längd, vuxen)`. Den ska returnera `True` om längden är minst 140 eller om `vuxen` är sant.", "starter": "def får_åka(längd, vuxen):\n    ", "solution": "def får_åka(längd, vuxen):\n    return längd >= 140 or vuxen", "hint": "Använd `return` och `or`.", "tests": "assert får_åka(150, False) == True, 'Den som är 150 lång ska få åka.'\nassert får_åka(120, True) == True, 'En vuxen ska alltid få åka.'\nassert får_åka(120, False) == False, 'Den som är 120 lång och inte vuxen ska inte få åka.'\nassert får_åka(140, False) == True, 'Exakt 140 räcker.'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "while",
+      "title": "while-loopar",
+      "about": "Upprepa något så länge ett villkor är sant.",
+      "levels": [
+        {
+          "title": "Räkna uppåt",
+          "requires": [],
+          "steps": [
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "n = 1\nwhile n <= 3:\n    print(n * 10)\n    n += 1", "answer": "10\n20\n30", "explain": "`n` är 1, 2 och 3, och varje värde skrivs ut gånger 10."},
+            {"type": "fill", "prompt": "Öka `n` med 1 i varje varv.", "code": "n = 1\nwhile n <= 4:\n    print(n)\n    n ___ 1", "accept": ["+=", "= n +"], "explain": "`n += 1` betyder `n = n + 1`."},
+            {"type": "choice", "prompt": "Hur många varv körs loopen?", "code": "n = 5\nwhile n < 5:\n    n += 1", "options": ["0 varv", "1 varv", "5 varv"], "answer": 0, "explain": "Villkoret testas först, och 5 < 5 är falskt redan från början."},
+            {"type": "order", "prompt": "Bygg en loop som skriver ut 2, 4 och 6.", "lines": ["n = 2", "while n <= 6:", "    print(n)", "    n += 2"], "explain": "Skriv ut först och öka sedan."},
+            {"type": "code", "prompt": "Skriv ut 10, 20, 30 och 40 på varsin rad med en `while`-loop.", "starter": "", "solution": "n = 10\nwhile n <= 40:\n    print(n)\n    n += 10", "hint": "Börja på 10 och öka med 10 i varje varv.", "stdout": "10\n20\n30\n40", "requires": ["while"]}
+          ]
+        },
+        {
+          "title": "Räkna neråt",
+          "requires": [],
+          "steps": [
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "n = 6\nwhile n > 0:\n    print(n)\n    n -= 3", "answer": "6\n3", "explain": "Efter 3 blir `n` 0, och 0 > 0 är falskt."},
+            {"type": "choice", "prompt": "Vad är `n` när loopen är slut?", "code": "n = 10\nwhile n > 3:\n    n -= 4", "options": ["2", "3", "6"], "answer": 0, "explain": "`n` går från 10 till 6 till 2. Då är `n > 3` falskt."},
+            {"type": "order", "prompt": "Räkna ner från 3 och skriv sedan Start en gång.", "lines": ["n = 3", "while n > 0:", "    print(n)", "    n -= 1", "print(\"Start\")"], "explain": "Den sista raden är inte indragen, så den körs efter loopen."},
+            {"type": "output", "prompt": "`//` är division utan decimaler. Vad skrivs ut?", "code": "n = 16\nwhile n > 1:\n    n = n // 2\n    print(n)", "answer": "8\n4\n2\n1", "explain": "`//` delar och ger ett heltal. Talet halveras i varje varv."},
+            {"type": "code", "prompt": "Skriv ut 8, 6, 4 och 2 på varsin rad med en `while`-loop.", "starter": "", "solution": "n = 8\nwhile n > 0:\n    print(n)\n    n -= 2", "hint": "Börja på 8 och minska med 2.", "stdout": "8\n6\n4\n2", "requires": ["while"]}
+          ]
+        },
+        {
+          "title": "Två villkor samtidigt",
+          "requires": ["bool-2"],
+          "steps": [
+            {"type": "info", "title": "Loopa med and", "text": "Loopen fortsätter bara så länge hela villkoret är sant. Med `and` räcker det att en del blir falsk för att den ska sluta.", "code": "n = 0\nwhile n < 10 and n * n < 20:\n    n += 1\nprint(n)", "output": "5"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "n = 0\nwhile n < 10 and n != 3:\n    n += 1\nprint(n)", "answer": "3", "explain": "När `n` är 3 är `n != 3` falskt, och loopen slutar."},
+            {"type": "choice", "prompt": "När slutar `while a or b:`?", "options": ["När båda är falska", "När en av dem är falsk", "När båda är sanna"], "answer": 0, "explain": "Med `or` räcker det att en är sann för att fortsätta."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "liv = 3\npoäng = 0\nwhile liv > 0 and poäng < 20:\n    poäng += 10\n    liv -= 1\nprint(poäng, liv)", "answer": "20 1", "explain": "Efter två varv är poängen 20, och då slutar loopen med 1 liv kvar."},
+            {"type": "code", "prompt": "Lunch kostar 15 kronor. Köp lunch så länge du har råd, men högst 5 dagar. Skriv ut hur mycket pengar som är kvar.", "starter": "pengar = 50\ndagar = 0\n", "solution": "pengar = 50\ndagar = 0\nwhile pengar >= 15 and dagar < 5:\n    pengar -= 15\n    dagar += 1\nprint(pengar)", "hint": "Villkoret är `pengar >= 15 and dagar < 5`.", "stdout": "5", "requires": ["while", " and "]}
+          ]
+        },
+        {
+          "title": "Loopa tills det är klart",
+          "requires": ["bool-3"],
+          "steps": [
+            {"type": "info", "title": "En variabel som håller koll", "text": "Spara `True` eller `False` i en variabel och låt den styra loopen.", "code": "klar = False\nn = 0\nwhile not klar:\n    n += 1\n    if n == 3:\n        klar = True\nprint(n)", "output": "3"},
+            {"type": "fill", "prompt": "Loopen ska köras tills `hittad` blir sant.", "code": "n = 1\nhittad = False\nwhile ___ hittad:\n    n += 1\n    hittad = n * n == 16\nprint(n)", "accept": ["not"], "explain": "`not hittad` är sant tills vi har hittat talet."},
+            {"type": "output", "prompt": "`kö.pop(0)` tar bort det första värdet och ger det till dig. Vad skrivs ut?", "code": "kö = [\"Ada\", \"Bo\", \"Cy\"]\nwhile \"Bo\" in kö:\n    print(kö.pop(0))", "answer": "Ada\nBo", "explain": "När Bo har tagits bort är villkoret falskt, så Cy blir kvar."},
+            {"type": "code", "prompt": "Hitta det första talet från 51 och uppåt som är delbart med 7. Skriv ut det.", "starter": "n = 51\n", "solution": "n = 51\nwhile n % 7 != 0:\n    n += 1\nprint(n)", "hint": "Fortsätt så länge `n % 7 != 0`.", "stdout": "56", "requires": ["while"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "for",
+      "title": "for-loopar",
+      "about": "Gå igenom tal, texter och listor.",
+      "levels": [
+        {
+          "title": "Räkna med range",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Ta större steg", "text": "Ett tredje tal i `range` bestämmer hur stora stegen är.", "code": "for i in range(0, 10, 3):\n    print(i)", "output": "0\n3\n6\n9"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "for i in range(2, 5):\n    print(i)", "answer": "2\n3\n4", "explain": "Sluttalet 5 är inte med."},
+            {"type": "choice", "prompt": "Vilka tal ger `range(0, 10, 5)`?", "options": ["0, 5", "0, 5, 10", "5, 10"], "answer": 0, "explain": "Sluttalet 10 är inte med."},
+            {"type": "fill", "prompt": "Skriv Hej fyra gånger.", "code": "for i in range(___):\n    print(\"Hej\")", "accept": ["4", "0, 4", "0,4"], "explain": "`range(4)` ger fyra tal, alltså fyra varv."},
+            {"type": "code", "prompt": "Skriv ut 5, 10, 15 och 20 på varsin rad med en `for`-loop.", "starter": "", "solution": "for i in range(5, 21, 5):\n    print(i)", "hint": "Börja på 5, ta steg om 5 och sluta efter 20.", "stdout": "5\n10\n15\n20", "requires": ["for"]}
+          ]
+        },
+        {
+          "title": "Samla ihop ett svar",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Räkna medan du loopar", "text": "Skapa en variabel före loopen och ändra den i varje varv. Efter loopen innehåller den svaret.", "code": "antal = 0\nfor bokstav in \"anna\":\n    if bokstav == \"n\":\n        antal += 1\nprint(antal)", "output": "2"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "summa = 0\nfor i in range(1, 5):\n    summa += i\nprint(summa)", "answer": "10", "explain": "1 + 2 + 3 + 4 är 10."},
+            {"type": "order", "prompt": "Räkna hur många a det finns i ordet.", "lines": ["antal = 0", "for b in \"banan\":", "    if b == \"a\":", "        antal += 1", "print(antal)"], "explain": "Startvärdet står före loopen och utskriften efter."},
+            {"type": "choice", "prompt": "Varför står `summa = 0` före loopen?", "options": ["Annars börjar summan om i varje varv", "Python kräver det på första raden", "För att skriva ut 0"], "answer": 0, "explain": "Inne i loopen skulle värdet nollställas varje varv."},
+            {"type": "code", "prompt": "Räkna ut 1 * 2 * 3 * 4 * 5 med en `for`-loop och skriv ut svaret.", "starter": "produkt = 1\n", "solution": "produkt = 1\nfor i in range(1, 6):\n    produkt *= i\nprint(produkt)", "hint": "Multiplicera `produkt` med talet i varje varv.", "stdout": "120", "requires": ["for"]}
+          ]
+        },
+        {
+          "title": "Platsnummer med enumerate",
+          "requires": ["listor-2"],
+          "steps": [
+            {"type": "info", "title": "Både plats och värde", "text": "`enumerate` ger platsens nummer tillsammans med värdet.", "code": "for i, djur in enumerate([\"katt\", \"räv\"]):\n    print(i, djur)", "output": "0 katt\n1 räv"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "for i, b in enumerate(\"hej\"):\n    print(i, b)", "answer": "0 h\n1 e\n2 j", "explain": "Räkningen börjar på 0, även för text."},
+            {"type": "fill", "prompt": "Räkningen ska börja på 1.", "code": "for nr, namn in enumerate([\"Ada\", \"Bo\"], ___):\n    print(nr, namn)", "accept": ["1"], "explain": "Det andra värdet till `enumerate` är starttalet."},
+            {"type": "code", "prompt": "Skriv ut listan numrerad, så här: 1. Ada och på nästa rad 2. Bo", "starter": "namn = [\"Ada\", \"Bo\"]\n", "solution": "namn = [\"Ada\", \"Bo\"]\nfor nr, n in enumerate(namn, 1):\n    print(f\"{nr}. {n}\")", "hint": "Använd `enumerate(namn, 1)` och en f-sträng.", "stdout": "1. Ada\n2. Bo", "requires": ["for"]}
+          ]
+        },
+        {
+          "title": "En loop i en loop",
+          "requires": ["listor-3"],
+          "steps": [
+            {"type": "info", "title": "Den inre loopen går klart först", "text": "För varje varv i den yttre loopen körs hela den inre loopen.", "code": "for a in [\"x\", \"y\"]:\n    for b in [1, 2]:\n        print(a, b)", "output": "x 1\nx 2\ny 1\ny 2"},
+            {"type": "choice", "prompt": "Hur många gånger skrivs Hej ut?", "code": "for a in range(3):\n    for b in range(4):\n        print(\"Hej\")", "options": ["7", "12", "4"], "answer": 1, "explain": "3 yttre varv gånger 4 inre varv är 12."},
+            {"type": "output", "prompt": "Text gånger ett tal upprepar texten. Vad skrivs ut?", "code": "for rad in range(1, 4):\n    print(\"#\" * rad)", "answer": "#\n##\n###", "explain": "`\"#\" * 3` upprepar texten tre gånger."},
+            {"type": "code", "prompt": "Skriv ut alla par av färg och storlek, till exempel: röd S. Ta alla storlekar för röd först.", "starter": "färger = [\"röd\", \"blå\"]\nstorlekar = [\"S\", \"M\"]\n", "solution": "färger = [\"röd\", \"blå\"]\nstorlekar = [\"S\", \"M\"]\nfor f in färger:\n    for s in storlekar:\n        print(f, s)", "hint": "Loopa över färgerna ytterst och storlekarna innerst.", "stdout": "röd S\nröd M\nblå S\nblå M", "requires": ["for"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listor",
+      "title": "Listor",
+      "about": "Spara, ändra och sortera många värden.",
+      "levels": [
+        {
+          "title": "Ändra i listor",
+          "requires": [],
+          "steps": [
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "tal = [1, 2, 3]\ntal[0] = 9\nprint(tal)", "answer": "[9, 2, 3]", "explain": "Plats 0 är det första värdet."},
+            {"type": "fill", "prompt": "Ta bort \"hund\" ur listan.", "code": "djur = [\"katt\", \"hund\"]\ndjur.___(\"hund\")\nprint(djur)", "accept": ["remove"], "explain": "`remove` tar bort det första värdet som matchar."},
+            {"type": "choice", "prompt": "Vad ger `x[-1]`?", "options": ["Det sista värdet", "Det första värdet", "Ett fel"], "answer": 0, "explain": "Negativa platser räknas från slutet."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "tal = [4, 7]\ntal.append(1)\nprint(tal[2])", "answer": "1", "explain": "Det nya värdet hamnar sist, på plats 2."},
+            {"type": "code", "prompt": "Byt ut \"mjölk\" mot \"havredryck\" och skriv ut listan.", "starter": "handla = [\"bröd\", \"mjölk\"]\n", "solution": "handla = [\"bröd\", \"mjölk\"]\nhandla[1] = \"havredryck\"\nprint(handla)", "hint": "\"mjölk\" ligger på plats 1.", "stdout": "['bröd', 'havredryck']"}
+          ]
+        },
+        {
+          "title": "Klipp ut och sortera",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "En del av listan", "text": "`tal[1:3]` ger värdena från plats 1 fram till, men inte med, plats 3.", "code": "tal = [5, 6, 7, 8]\nprint(tal[1:3])", "output": "[6, 7]"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print([1, 2, 3, 4][:2])", "answer": "[1, 2]", "explain": "Utan starttal börjar det från början."},
+            {"type": "choice", "prompt": "Vad ger `x[2:]`?", "code": "x = [\"a\", \"b\", \"c\", \"d\"]", "options": ["[\"c\", \"d\"]", "[\"b\", \"c\", \"d\"]", "[\"a\", \"b\"]"], "answer": 0, "explain": "Från plats 2 och hela vägen till slutet."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(sorted([3, 1, 2]))", "answer": "[1, 2, 3]", "explain": "`sorted` ger en ny lista i stigande ordning."},
+            {"type": "code", "prompt": "Skriv ut en lista med de tre minsta talen i stigande ordning.", "starter": "tal = [8, 3, 9, 1, 5]\n", "solution": "tal = [8, 3, 9, 1, 5]\nprint(sorted(tal)[:3])", "hint": "Sortera först och klipp sedan ut de tre första.", "stdout": "[1, 3, 5]", "requires": ["tal"]}
+          ]
+        },
+        {
+          "title": "Bygg en ny lista",
+          "requires": ["for-2"],
+          "steps": [
+            {"type": "info", "title": "Börja med en tom lista", "text": "Skapa en tom lista, loopa och lägg till värden med `append`.", "code": "ny = []\nfor t in [1, 2]:\n    ny.append(t + 10)\nprint(ny)", "output": "[11, 12]"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "ny = []\nfor o in [\"hej\", \"du\"]:\n    ny.append(len(o))\nprint(ny)", "answer": "[3, 2]", "explain": "Listan får längden på varje ord."},
+            {"type": "order", "prompt": "Bygg en lista med talen gånger 5.", "lines": ["svar = []", "for t in [1, 2, 3]:", "    svar.append(t * 5)", "print(svar)"], "explain": "Den tomma listan skapas före loopen."},
+            {"type": "code", "prompt": "Skapa listan `dubbla` med alla tal gånger 2 och skriv ut den.", "starter": "tal = [1, 2, 3]\n", "solution": "tal = [1, 2, 3]\ndubbla = []\nfor t in tal:\n    dubbla.append(t * 2)\nprint(dubbla)", "hint": "Börja med `dubbla = []` och loopa över `tal`.", "stdout": "[2, 4, 6]", "tests": "assert 'dubbla' in globals(), 'Det finns ingen lista som heter dubbla.'\nassert dubbla == [2, 4, 6], 'Listan dubbla ska vara [2, 4, 6].'"}
+          ]
+        },
+        {
+          "title": "Välj ut värden",
+          "requires": ["bool-2"],
+          "steps": [
+            {"type": "info", "title": "Behåll bara vissa", "text": "Lägg ett `if` i loopen, så att bara vissa värden kommer med.", "code": "stora = []\nfor t in [3, 30, 8]:\n    if t > 5:\n        stora.append(t)\nprint(stora)", "output": "[30, 8]"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "ut = []\nfor o in [\"is\", \"sol\", \"hav\"]:\n    if len(o) == 3 and o != \"sol\":\n        ut.append(o)\nprint(ut)", "answer": "['hav']", "explain": "Bara hav har tre bokstäver och är inte sol."},
+            {"type": "fill", "prompt": "Behåll bara de jämna talen.", "code": "jämna = []\nfor t in [1, 2, 3, 4]:\n    if t % 2 ___ 0:\n        jämna.append(t)\nprint(jämna)", "accept": ["=="], "explain": "Jämna tal ger resten 0 när de delas med 2."},
+            {"type": "code", "prompt": "Skriv ut en lista med alla tal från 10 till och med 20, i samma ordning.", "starter": "tal = [5, 12, 18, 25, 10]\n", "solution": "tal = [5, 12, 18, 25, 10]\nkvar = []\nfor t in tal:\n    if t >= 10 and t <= 20:\n        kvar.append(t)\nprint(kvar)", "hint": "Kombinera två jämförelser med `and`.", "stdout": "[12, 18, 10]", "requires": ["if"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funktioner",
+      "title": "Funktioner",
+      "about": "Dela upp programmet i egna små delar.",
+      "levels": [
+        {
+          "title": "Flera värden in",
+          "requires": [],
+          "steps": [
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def visa(a, b):\n    print(b, a)\n\nvisa(\"ett\", \"två\")", "answer": "två ett", "explain": "`a` är ett och `b` är två, men `b` skrivs ut först."},
+            {"type": "info", "title": "Ett förvalt värde", "text": "Med `=` i parentesen får variabeln ett värde som används om du inte skickar in något.", "code": "def hälsa(namn, ord=\"Hej\"):\n    print(ord, namn)\n\nhälsa(\"Li\")\nhälsa(\"Li\", \"Tjena\")", "output": "Hej Li\nTjena Li"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def beställ(vad, antal=1):\n    print(antal, vad)\n\nbeställ(\"te\")\nbeställ(\"kaka\", 3)", "answer": "1 te\n3 kaka", "explain": "Utan ett andra värde blir antalet 1."},
+            {"type": "fill", "prompt": "Skicka in talet 3 som `b`.", "code": "def visa(a, b):\n    print(a + b)\n\nvisa(2, ___)", "accept": ["3", "b=3", "b = 3"], "explain": "Värdena hamnar i samma ordning som du skriver dem."},
+            {"type": "code", "prompt": "Skriv `presentera(namn, ålder)` som skriver ut till exempel: Kim är 12 år. Anropa den med \"Kim\" och 12.", "starter": "def presentera(namn, ålder):\n    ", "solution": "def presentera(namn, ålder):\n    print(f\"{namn} är {ålder} år\")\n\npresentera(\"Kim\", 12)", "hint": "Använd en f-sträng, och anropa funktionen utan indrag.", "stdout": "Kim är 12 år", "requires": ["{"]}
+          ]
+        },
+        {
+          "title": "Använd svaret vidare",
+          "requires": [],
+          "steps": [
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def plus2(x):\n    return x + 2\n\nprint(plus2(plus2(1)))", "answer": "5", "explain": "Den inre blir 3, och sedan blir 3 + 2 lika med 5."},
+            {"type": "choice", "prompt": "Vad händer med kod efter `return`?", "code": "def f():\n    return 1\n    print(\"Hej\")", "options": ["Den körs aldrig", "Den körs sist", "Den körs först"], "answer": 0, "explain": "`return` avslutar funktionen direkt."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def f(x):\n    x * 2\n\nprint(f(4))", "answer": "None", "explain": "Funktionen räknar men saknar `return`, så svaret blir `None`."},
+            {"type": "order", "prompt": "Räkna ut priset för två biljetter.", "lines": ["def pris(antal):", "    return antal * 90", "summa = pris(2)", "print(summa)"], "explain": "Skapa funktionen, spara svaret och skriv ut det."},
+            {"type": "code", "prompt": "Skriv `medel(a, b)` som returnerar medelvärdet av två tal.", "starter": "def medel(a, b):\n    ", "solution": "def medel(a, b):\n    return (a + b) / 2", "hint": "Lägg ihop talen inom parentes innan du delar med 2.", "tests": "assert medel(2, 4) is not None, 'Funktionen lämnar inte tillbaka något. Använd return.'\nassert medel(2, 4) == 3, f'medel(2, 4) ska bli 3, men blev {medel(2, 4)}.'\nassert medel(10, 5) == 7.5, f'medel(10, 5) ska bli 7.5, men blev {medel(10, 5)}.'"}
+          ]
+        },
+        {
+          "title": "Val i funktioner",
+          "requires": ["bool-1"],
+          "steps": [
+            {"type": "info", "title": "Olika svar", "text": "En funktion kan ha flera `return`. Den första som nås avslutar funktionen.", "code": "def betyg(p):\n    if p >= 50:\n        return \"Godkänd\"\n    return \"Försök igen\"\n\nprint(betyg(60))", "output": "Godkänd"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def pris(ålder):\n    if ålder < 18:\n        return 50\n    return 100\n\nprint(pris(18))", "answer": "100", "explain": "18 < 18 är falskt, så den sista raden körs."},
+            {"type": "fill", "prompt": "Returnera Kallt när det är under noll grader.", "code": "def väder(grader):\n    if grader ___ 0:\n        return \"Kallt\"\n    return \"Varmt\"\n\nprint(väder(-5))", "accept": ["<"], "explain": "Under noll betyder mindre än 0."},
+            {"type": "code", "prompt": "Skriv `störst(a, b)` som returnerar det största av två tal. Använd `if`.", "starter": "def störst(a, b):\n    ", "solution": "def störst(a, b):\n    if a > b:\n        return a\n    return b", "hint": "Returnera `a` om `a > b`, annars `b`.", "requires": ["if"], "tests": "assert störst(3, 8) == 8, f'störst(3, 8) ska bli 8, men blev {störst(3, 8)}.'\nassert störst(9, 2) == 9, f'störst(9, 2) ska bli 9, men blev {störst(9, 2)}.'\nassert störst(4, 4) == 4, 'Två lika tal ska ge samma tal.'"}
+          ]
+        },
+        {
+          "title": "Funktioner och listor",
+          "requires": ["listor-3"],
+          "steps": [
+            {"type": "info", "title": "Skicka in en hel lista", "text": "En funktion kan ta emot en lista, loopa över den och returnera ett svar.", "code": "def antal_långa(ordlista):\n    antal = 0\n    for o in ordlista:\n        if len(o) > 3:\n            antal += 1\n    return antal\n\nprint(antal_långa([\"is\", \"glass\"]))", "output": "1"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def f(tal):\n    s = 0\n    for t in tal:\n        s += t\n    return s\n\nprint(f([1, 2, 3]))", "answer": "6", "explain": "Funktionen lägger ihop alla tal."},
+            {"type": "choice", "prompt": "Vad är fel om bara det första talet räknas?", "code": "def summa(tal):\n    s = 0\n    for t in tal:\n        s += t\n        return s", "options": ["return är indragen i loopen", "Listan är för kort", "def saknar kolon"], "answer": 0, "explain": "Då avslutas funktionen redan i första varvet."},
+            {"type": "code", "prompt": "Skriv `längsta(ordlista)` som returnerar det längsta ordet i listan.", "starter": "def längsta(ordlista):\n    bäst = \"\"\n    \n    return bäst\n", "solution": "def längsta(ordlista):\n    bäst = \"\"\n    for o in ordlista:\n        if len(o) > len(bäst):\n            bäst = o\n    return bäst\n", "hint": "Jämför `len(o)` med `len(bäst)` i varje varv.", "tests": "assert längsta(['is', 'glass', 'te']) == 'glass', 'Det längsta ordet i is, glass, te är glass.'\nassert längsta(['banan', 'ok']) == 'banan', 'Det ska fungera även när det längsta ordet står först.'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dict",
+      "title": "Ordböcker",
+      "about": "Slå upp värden med namn i stället för platsnummer.",
+      "opensAt": 10,
+      "levels": [
+        {
+          "title": "Slå upp ett värde",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Nyckel och värde", "text": "En ordbok skrivs inom `{}`. Varje nyckel hör ihop med ett värde, och du slår upp värdet med nyckeln.", "code": "ålder = {\"Ada\": 12, \"Bo\": 9}\nprint(ålder[\"Bo\"])", "output": "9"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "pris = {\"te\": 20, \"kaffe\": 30}\nprint(pris[\"te\"] + pris[\"kaffe\"])", "answer": "50", "explain": "20 + 30 är 50."},
+            {"type": "choice", "prompt": "Vad är nyckeln i `{\"färg\": \"blå\"}`?", "options": ["\"färg\"", "\"blå\"", "Båda"], "answer": 0, "explain": "Nyckeln står före kolon och värdet efter."},
+            {"type": "fill", "prompt": "Slå upp huvudstaden i Norge.", "code": "stad = {\"Norge\": \"Oslo\", \"Island\": \"Reykjavik\"}\nprint(stad[___])", "accept": ["\"Norge\"", "'Norge'"], "explain": "Nyckeln är en text och behöver citattecken."},
+            {"type": "code", "prompt": "Skapa ordboken `katt` med nyckeln \"namn\" och värdet \"Misse\", och nyckeln \"ålder\" och värdet 3. Skriv ut namnet.", "starter": "", "solution": "katt = {\"namn\": \"Misse\", \"ålder\": 3}\nprint(katt[\"namn\"])", "hint": "Sätt komma mellan paren: `{\"namn\": \"Misse\", \"ålder\": 3}`.", "stdout": "Misse", "tests": "assert 'katt' in globals(), 'Det finns ingen ordbok som heter katt.'\nassert katt == {'namn': 'Misse', 'ålder': 3}, 'Ordboken ska ha nycklarna namn och ålder med värdena Misse och 3.'"}
+          ]
+        },
+        {
+          "title": "Ändra och kolla",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Lägg till och byt ut", "text": "Finns nyckeln byts värdet ut. Finns den inte läggs den till.", "code": "lager = {\"äpple\": 2}\nlager[\"äpple\"] = 5\nlager[\"päron\"] = 1\nprint(lager)", "output": "{'äpple': 5, 'päron': 1}"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "d = {\"a\": 1}\nprint(\"a\" in d)\nprint(1 in d)", "answer": "True\nFalse", "explain": "`in` letar bland nycklarna, inte bland värdena."},
+            {"type": "info", "title": "Slå upp utan att krascha", "text": "`d[\"x\"]` ger ett fel om nyckeln saknas. Med `get` kan du välja vad du får i stället.", "code": "lager = {\"äpple\": 5}\nprint(lager.get(\"kiwi\", 0))", "output": "0"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "poäng = {\"Ada\": 3}\npoäng[\"Ada\"] += 2\nprint(poäng[\"Ada\"])", "answer": "5", "explain": "Värdet 3 ökas med 2."},
+            {"type": "code", "prompt": "Skriv `antal(lager, vara)` som returnerar hur många det finns av varan, eller 0 om den saknas.", "starter": "def antal(lager, vara):\n    ", "solution": "def antal(lager, vara):\n    return lager.get(vara, 0)", "hint": "Använd `get` med 0 som andra värde.", "tests": "assert antal({'te': 4}, 'te') == 4, 'Finns varan ska du få dess antal.'\nassert antal({'te': 4}, 'kex') == 0, 'Saknas varan ska du få 0.'"}
+          ]
+        },
+        {
+          "title": "Loopa över en ordbok",
+          "requires": ["for-2"],
+          "steps": [
+            {"type": "info", "title": "Nyckel och värde samtidigt", "text": "`items()` ger både nyckeln och värdet i varje varv.", "code": "pris = {\"te\": 20, \"kaka\": 15}\nfor vara, kr in pris.items():\n    print(vara, kr)", "output": "te 20\nkaka 15"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "d = {\"x\": 1, \"y\": 2}\nfor k in d:\n    print(k)", "answer": "x\ny", "explain": "Utan `items()` får du bara nycklarna."},
+            {"type": "fill", "prompt": "Summera alla värden.", "code": "pris = {\"te\": 20, \"kaka\": 15}\nsumma = 0\nfor kr in pris.___():\n    summa += kr\nprint(summa)", "accept": ["values"], "explain": "`values()` ger bara värdena."},
+            {"type": "code", "prompt": "Skriv ut namnen på alla som har minst 10 poäng, ett per rad.", "starter": "poäng = {\"Ada\": 12, \"Bo\": 7, \"Cy\": 10}\n", "solution": "poäng = {\"Ada\": 12, \"Bo\": 7, \"Cy\": 10}\nfor namn, p in poäng.items():\n    if p >= 10:\n        print(namn)", "hint": "Loopa med `items()` och testa poängen med `if`.", "stdout": "Ada\nCy", "requires": ["for", "if"]}
+          ]
+        },
+        {
+          "title": "Räkna saker",
+          "requires": ["bool-3", "funktioner-4"],
+          "steps": [
+            {"type": "info", "title": "En räknare per nyckel", "text": "Med `get(nyckel, 0) + 1` kan du räkna hur många gånger något förekommer.", "code": "antal = {}\nfor b in \"anna\":\n    antal[b] = antal.get(b, 0) + 1\nprint(antal)", "output": "{'a': 2, 'n': 2}"},
+            {"type": "choice", "prompt": "Varför behövs 0 i `antal.get(b, 0) + 1`?", "options": ["Första gången finns inte nyckeln än", "Alla räknare nollställs", "Python börjar alltid på 0"], "answer": 0, "explain": "Då används 0 som startvärde i stället för att programmet kraschar."},
+            {"type": "order", "prompt": "Räkna hur många gånger varje ord förekommer.", "lines": ["antal = {}", "for o in [\"ja\", \"nej\", \"ja\"]:", "    antal[o] = antal.get(o, 0) + 1", "print(antal)"], "explain": "Den tomma ordboken skapas före loopen."},
+            {"type": "code", "prompt": "Skriv `räkna(lista)` som returnerar en ordbok med hur många gånger varje värde förekommer.", "starter": "def räkna(lista):\n    antal = {}\n    \n    return antal\n", "solution": "def räkna(lista):\n    antal = {}\n    for x in lista:\n        antal[x] = antal.get(x, 0) + 1\n    return antal\n", "hint": "Loopa över listan och öka räknaren för varje värde.", "tests": "assert räkna(['ja', 'nej', 'ja']) == {'ja': 2, 'nej': 1}, \"räkna(['ja', 'nej', 'ja']) ska ge ja: 2 och nej: 1.\"\nassert räkna([]) == {}, 'En tom lista ska ge en tom ordbok.'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fel",
+      "title": "Felhantering",
+      "about": "Förstå fel och låt programmet klara av dem.",
+      "opensAt": 12,
+      "levels": [
+        {
+          "title": "Läs felmeddelanden",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Felet berättar vad som hände", "text": "Varje fel har ett namn. `ValueError` betyder att värdet har fel innehåll, `TypeError` att typerna inte passar ihop och `KeyError` att en nyckel saknas i en ordbok. Med `int()` gör du om text till tal.", "code": "print(int(\"42\") + 1)", "output": "43"},
+            {"type": "choice", "prompt": "Vilket fel ger `int(\"hej\")`?", "options": ["ValueError", "IndexError", "NameError"], "answer": 0, "explain": "Texten hej går inte att göra om till ett tal."},
+            {"type": "choice", "prompt": "Vilket fel ger `[1, 2][5]`?", "options": ["IndexError", "KeyError", "TypeError"], "answer": 0, "explain": "Listan har ingen plats 5."},
+            {"type": "choice", "prompt": "Vilket fel ger `\"3\" + 4`?", "options": ["TypeError", "ValueError", "SyntaxError"], "answer": 0, "explain": "Det går inte att lägga ihop text och tal."},
+            {"type": "code", "prompt": "Programmet kraschar. Rätta det så att det skriver ut 7.", "starter": "a = \"3\"\nb = 4\nprint(a + b)", "solution": "a = \"3\"\nb = 4\nprint(int(a) + b)", "hint": "Gör om `a` till ett tal med `int()`.", "stdout": "7", "requires": ["int("]}
+          ]
+        },
+        {
+          "title": "try och except",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Fånga felet", "text": "Python provar koden under `try`. Blir det fel hoppar programmet till `except` i stället för att krascha.", "code": "try:\n    print(int(\"hej\"))\nexcept ValueError:\n    print(\"Inte ett tal\")", "output": "Inte ett tal"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "try:\n    print(\"A\")\n    print(1 / 0)\n    print(\"B\")\nexcept ZeroDivisionError:\n    print(\"C\")", "answer": "A\nC", "explain": "Felet uppstår efter A, så B hoppas över."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "try:\n    print(10 / 2)\nexcept ZeroDivisionError:\n    print(\"Fel\")\nprint(\"Klar\")", "answer": "5.0\nKlar", "explain": "Inget fel uppstår, så `except` körs inte."},
+            {"type": "fill", "prompt": "Fånga felet.", "code": "try:\n    print([1, 2][9])\n___ IndexError:\n    print(\"Platsen finns inte\")", "accept": ["except"], "explain": "`except` hör ihop med `try`."},
+            {"type": "code", "prompt": "Skriv ut 100 delat med `antal`. Fånga felet och skriv ut Går inte om `antal` är 0.", "starter": "antal = 0\n", "solution": "antal = 0\ntry:\n    print(100 / antal)\nexcept ZeroDivisionError:\n    print(\"Går inte\")", "hint": "Lägg divisionen under `try` och fånga `ZeroDivisionError`.", "stdout": "Går inte", "requires": ["try", "except"]}
+          ]
+        },
+        {
+          "title": "Fel i funktioner",
+          "requires": ["funktioner-3"],
+          "steps": [
+            {"type": "info", "title": "Lämna ett reservsvar", "text": "En funktion kan returnera något annat när det blir fel.", "code": "def till_tal(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\nprint(till_tal(\"8\"), till_tal(\"åtta\"))", "output": "8 0"},
+            {"type": "choice", "prompt": "Varför är det bra att skriva `except ValueError` i stället för bara `except`?", "options": ["Andra fel göms inte av misstag", "Det går snabbare", "Annars fungerar inte try"], "answer": 0, "explain": "Fångar du allt kan du missa riktiga buggar."},
+            {"type": "info", "title": "Skapa ett eget fel", "text": "Med `raise` säger du ifrån när något är fel.", "code": "def sätt_ålder(å):\n    if å < 0:\n        raise ValueError(\"för liten\")\n    return å\n\ntry:\n    sätt_ålder(-1)\nexcept ValueError as fel:\n    print(fel)", "output": "för liten"},
+            {"type": "code", "prompt": "Skriv `dela(a, b)` som returnerar a delat med b, eller `None` om `b` är 0. Använd `try`.", "starter": "def dela(a, b):\n    ", "solution": "def dela(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None", "hint": "Returnera `a / b` under `try` och `None` under `except`.", "requires": ["try", "except"], "tests": "assert dela(8, 2) == 4, 'dela(8, 2) ska bli 4.'\nassert dela(1, 0) is None, 'dela(1, 0) ska ge None.'"}
+          ]
+        },
+        {
+          "title": "Försök tills det går",
+          "requires": ["while-3", "listor-3"],
+          "steps": [
+            {"type": "info", "title": "try i en loop", "text": "Lägg `try` i en loop, så stoppar inte ett dåligt värde resten.", "code": "for t in [\"1\", \"x\", \"3\"]:\n    try:\n        print(int(t) * 10)\n    except ValueError:\n        print(\"hoppar över\", t)", "output": "10\nhoppar över x\n30"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "svar = [\"ja\", \"7\", \"9\"]\nwhile True:\n    try:\n        tal = int(svar.pop(0))\n        break\n    except ValueError:\n        print(\"Försök igen\")\nprint(tal)", "answer": "Försök igen\n7", "explain": "Först misslyckas ja. Sedan fungerar 7, och `break` avslutar loopen."},
+            {"type": "order", "prompt": "Summera bara det som är tal.", "lines": ["summa = 0", "for t in [\"2\", \"hej\", \"5\"]:", "    try:", "        summa += int(t)", "    except ValueError:", "        print(\"Hoppar över\", t)", "print(summa)"], "explain": "`try` ligger inne i loopen, så att den fortsätter efter ett fel."},
+            {"type": "code", "prompt": "Skriv `bara_tal(texter)` som returnerar en lista med talen och hoppar över resten. [\"1\", \"x\", \"3\"] ska ge [1, 3].", "starter": "def bara_tal(texter):\n    ut = []\n    \n    return ut\n", "solution": "def bara_tal(texter):\n    ut = []\n    for t in texter:\n        try:\n            ut.append(int(t))\n        except ValueError:\n            pass\n    return ut\n", "hint": "`pass` betyder gör ingenting och passar bra under `except`.", "tests": "assert bara_tal(['1', 'x', '3']) == [1, 3], \"bara_tal(['1', 'x', '3']) ska ge [1, 3].\"\nassert bara_tal(['-5']) == [-5], 'Negativa tal ska också komma med.'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rekursion",
+      "title": "Rekursion",
+      "about": "Funktioner som anropar sig själva.",
+      "opensAt": 15,
+      "levels": [
+        {
+          "title": "En funktion som anropar sig själv",
+          "requires": ["funktioner-3"],
+          "steps": [
+            {"type": "info", "title": "Lite mindre varje gång", "text": "En rekursiv funktion anropar sig själv med ett enklare problem. Den behöver ett stoppvillkor, annars tar den aldrig slut.", "code": "def ner(n):\n    if n == 0:\n        print(\"Start!\")\n        return\n    print(n)\n    ner(n - 1)\n\nner(3)", "output": "3\n2\n1\nStart!"},
+            {"type": "choice", "prompt": "Vad händer utan stoppvillkor?", "options": ["Python stoppar med RecursionError", "Funktionen returnerar 0", "Den körs en gång"], "answer": 0, "explain": "Funktionen anropar sig själv tills Python säger ifrån."},
+            {"type": "output", "prompt": "Se upp: utskriften står efter anropet. Vad skrivs ut?", "code": "def f(n):\n    if n == 0:\n        return\n    f(n - 1)\n    print(n)\n\nf(3)", "answer": "1\n2\n3", "explain": "`print` står efter anropet, så den minsta skrivs ut först."},
+            {"type": "fill", "prompt": "Funktionen ska komma närmare 0 för varje anrop.", "code": "def ner(n):\n    if n <= 0:\n        return\n    print(n)\n    ner(n ___ 1)\n\nner(3)", "accept": ["-"], "explain": "Varje anrop måste närma sig stoppvillkoret."},
+            {"type": "code", "prompt": "Skriv en rekursiv funktion `hej(n)` som skriver ut Hej n gånger. Anropa den med 3. Använd ingen loop.", "starter": "def hej(n):\n    if n == 0:\n        return\n    ", "solution": "def hej(n):\n    if n == 0:\n        return\n    print(\"Hej\")\n    hej(n - 1)\n\nhej(3)", "hint": "Skriv ut Hej en gång och låt `hej(n - 1)` sköta resten.", "stdout": "Hej\nHej\nHej", "requires": ["hej(n"]}
+          ]
+        },
+        {
+          "title": "Räkna ut ett svar",
+          "requires": [],
+          "steps": [
+            {"type": "info", "title": "Lita på det mindre svaret", "text": "Summan av 1 till 4 är 4 plus summan av 1 till 3. Funktionen räknar ut det mindre svaret åt dig.", "code": "def summa(n):\n    if n == 0:\n        return 0\n    return n + summa(n - 1)\n\nprint(summa(4))", "output": "10"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def f(n):\n    if n == 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(4))", "answer": "24", "explain": "4 * 3 * 2 * 1 är 24. Det kallas fakultet."},
+            {"type": "choice", "prompt": "Vad är stoppvillkoret här?", "code": "def p(n):\n    if n == 0: return 1\n    return 2 * p(n - 1)", "options": ["if n == 0: return 1", "return 2 * p(n - 1)", "def p(n):"], "answer": 0, "explain": "Där ges ett svar utan nytt anrop."},
+            {"type": "code", "prompt": "Skriv en rekursiv `upphöjt(bas, n)` som returnerar bas gånger sig själv n gånger. upphöjt(2, 3) är 8, och n = 0 ger 1. Använd inte `**`.", "starter": "def upphöjt(bas, n):\n    ", "solution": "def upphöjt(bas, n):\n    if n == 0:\n        return 1\n    return bas * upphöjt(bas, n - 1)", "hint": "Svaret är `bas * upphöjt(bas, n - 1)`.", "requires": ["upphöjt(bas, n -"], "tests": "assert upphöjt(5, 0) == 1, 'n = 0 ska ge 1.'\nassert upphöjt(2, 3) == 8, f'upphöjt(2, 3) ska bli 8, men blev {upphöjt(2, 3)}.'\nassert upphöjt(3, 4) == 81, 'upphöjt(3, 4) ska bli 81.'"}
+          ]
+        },
+        {
+          "title": "Rekursion på text och listor",
+          "requires": ["listor-2"],
+          "steps": [
+            {"type": "info", "title": "Första och resten", "text": "Dela upp listan i det första värdet och resten. En tom lista är stoppvillkoret.", "code": "def summa(tal):\n    if tal == []:\n        return 0\n    return tal[0] + summa(tal[1:])\n\nprint(summa([5, 2, 1]))", "output": "8"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def f(s):\n    if s == \"\":\n        return \"\"\n    return f(s[1:]) + s[0]\n\nprint(f(\"sol\"))", "answer": "los", "explain": "Första bokstaven läggs sist varje gång, så ordet vänds."},
+            {"type": "order", "prompt": "Räkna antalet värden i listan.", "lines": ["def antal(x):", "    if x == []:", "        return 0", "    return 1 + antal(x[1:])", "print(antal([7, 8]))"], "explain": "Ett värde plus antalet i resten."},
+            {"type": "code", "prompt": "Skriv en rekursiv `störst(tal)` som returnerar det största talet i listan. Listan har alltid minst ett tal.", "starter": "def störst(tal):\n    if len(tal) == 1:\n        return tal[0]\n    ", "solution": "def störst(tal):\n    if len(tal) == 1:\n        return tal[0]\n    resten = störst(tal[1:])\n    if tal[0] > resten:\n        return tal[0]\n    return resten", "hint": "Spara `störst(tal[1:])` i en variabel och jämför med `tal[0]`.", "requires": ["störst(tal[1:])"], "tests": "assert störst([4]) == 4, 'En lista med ett tal ska ge det talet.'\nassert störst([3, 9, 2]) == 9, f'störst([3, 9, 2]) ska bli 9, men blev {störst([3, 9, 2])}.'\nassert störst([-5, -2]) == -2, 'Det ska fungera med negativa tal.'"}
+          ]
+        },
+        {
+          "title": "Flera anrop och minne",
+          "requires": ["dict-2"],
+          "steps": [
+            {"type": "info", "title": "Två anrop i samma funktion", "text": "I Fibonaccis talföljd är varje tal summan av de två före: 0, 1, 1, 2, 3, 5, 8.", "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(6))", "output": "8"},
+            {"type": "choice", "prompt": "Varför blir `fib(40)` långsam?", "options": ["Samma svar räknas ut om och om igen", "Talen är för stora", "Python klarar inte 40 anrop"], "answer": 0, "explain": "`fib(38)` räknas till exempel ut både för `fib(40)` och `fib(39)`."},
+            {"type": "info", "title": "Kom ihåg svaren", "text": "Spara uträknade svar i en ordbok, så behöver varje svar bara räknas ut en gång.", "code": "minne = {0: 0, 1: 1}\n\ndef fib(n):\n    if n not in minne:\n        minne[n] = fib(n - 1) + fib(n - 2)\n    return minne[n]\n\nprint(fib(50))", "output": "12586269025"},
+            {"type": "code", "prompt": "Du går uppför en trappa med 1 eller 2 steg i taget. Skriv `sätt(n)` som returnerar på hur många sätt man kan gå n steg. sätt(1) är 1 och sätt(2) är 2.", "starter": "def sätt(n):\n    ", "solution": "def sätt(n):\n    if n <= 2:\n        return n\n    return sätt(n - 1) + sätt(n - 2)", "hint": "Det sista klivet är 1 eller 2 steg, så lägg ihop `sätt(n - 1)` och `sätt(n - 2)`.", "tests": "assert sätt(1) == 1, 'sätt(1) ska vara 1.'\nassert sätt(2) == 2, 'sätt(2) ska vara 2.'\nassert sätt(4) == 5, f'sätt(4) ska bli 5, men blev {sätt(4)}.'\nassert sätt(10) == 89, 'sätt(10) ska bli 89.'"}
+          ]
+        }
+      ]
+    }
+  ]
+}
