@@ -1,0 +1,154 @@
+{
+  "units": [
+    {
+      "title": "Första stegen",
+      "lessons": [
+        {
+          "id": "print",
+          "title": "Skriv ut text",
+          "steps": [
+            {"type": "info", "title": "Få datorn att prata", "text": "`print()` visar något på skärmen. Text skrivs inom citattecken, så att Python vet att det är text och inte kod.", "code": "print(\"Hej!\")", "output": "Hej!"},
+            {"type": "choice", "prompt": "Vilken rad skriver ut ordet Katt?", "options": ["print(\"Katt\")", "print(Katt)", "skriv(\"Katt\")"], "answer": 0, "explain": "Text behöver citattecken, och funktionen heter `print`."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(\"God\")\nprint(\"morgon\")", "answer": "God\nmorgon", "explain": "Varje `print()` börjar på en ny rad."},
+            {"type": "fill", "prompt": "Fyll i det som saknas så att texten skrivs ut.", "code": "___(\"Nu kör vi\")", "accept": ["print"], "explain": "`print` är funktionen som visar text."},
+            {"type": "order", "prompt": "Lägg raderna så att programmet räknar ner från 3 till 1.", "lines": ["print(\"3\")", "print(\"2\")", "print(\"1\")"], "explain": "Python kör raderna uppifrån och ner."},
+            {"type": "code", "prompt": "Skriv ett program som skriver ut exakt: Hej världen", "starter": "", "solution": "print(\"Hej världen\")", "stdout": "Hej världen", "hint": "Använd `print()` och sätt texten inom citattecken."}
+          ]
+        },
+        {
+          "id": "variabler",
+          "title": "Variabler",
+          "steps": [
+            {"type": "info", "title": "Spara ett värde", "text": "En variabel är ett namn på ett värde. Du skapar den med `=`. Sedan kan du använda namnet i stället för värdet.", "code": "djur = \"räv\"\nprint(djur)", "output": "räv"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "poäng = 5\npoäng = 8\nprint(poäng)", "answer": "8", "explain": "Det nya värdet ersätter det gamla."},
+            {"type": "choice", "prompt": "Vilket variabelnamn fungerar i Python?", "options": ["min ålder", "min_ålder", "2ålder"], "answer": 1, "explain": "Namn får inte innehålla mellanslag eller börja med en siffra."},
+            {"type": "fill", "prompt": "Skriv ut värdet i variabeln.", "code": "stad = \"Umeå\"\nprint(___)", "accept": ["stad"], "explain": "Variabelnamnet skrivs utan citattecken."},
+            {"type": "output", "prompt": "Se upp med citattecknen. Vad skrivs ut?", "code": "färg = \"blå\"\nprint(\"färg\")", "answer": "färg", "explain": "Med citattecken blir det texten färg, inte variabelns värde."},
+            {"type": "code", "prompt": "Skapa variabeln `frukt` med värdet \"äpple\" och skriv ut den.", "starter": "", "solution": "frukt = \"äpple\"\nprint(frukt)", "stdout": "äpple", "tests": "assert 'frukt' in globals(), 'Det finns ingen variabel som heter frukt.'\nassert frukt == 'äpple', 'Variabeln frukt ska ha värdet \"äpple\".'", "hint": "Första raden börjar med `frukt =`."}
+          ]
+        },
+        {
+          "id": "rakna",
+          "title": "Räkna med tal",
+          "steps": [
+            {"type": "info", "title": "Python som miniräknare", "text": "Använd `+`, `-`, `*` för gånger och `/` för delat. Tal skrivs utan citattecken.", "code": "print(3 * 4)", "output": "12"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(2 + 3 * 2)", "answer": "8", "explain": "Gånger räknas före plus, precis som i vanlig matte."},
+            {"type": "choice", "prompt": "Vad blir `print(10 / 2)`?", "options": ["5", "5.0", "10 / 2"], "answer": 1, "explain": "`/` ger alltid ett decimaltal, även när det går jämnt ut."},
+            {"type": "info", "title": "Resten vid division", "text": "`%` ger det som blir över när du delar. 7 delat i grupper om 3 blir två hela grupper, och 1 blir över.", "code": "print(7 % 3)", "output": "1"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(10 % 4)", "answer": "2", "explain": "4 går 2 gånger i 10, och då blir 2 över."},
+            {"type": "code", "prompt": "En biljett kostar 45 kronor. Räkna ut priset för 3 biljetter och skriv ut det.", "starter": "pris = 45\nantal = 3\n", "solution": "pris = 45\nantal = 3\nprint(pris * antal)", "stdout": "135", "hint": "Multiplicera variablerna inuti `print()`."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Text och val",
+      "lessons": [
+        {
+          "id": "strangar",
+          "title": "Bygg ihop text",
+          "steps": [
+            {"type": "info", "title": "f-strängar", "text": "Sätt ett `f` före citattecknet. Då kan du lägga variabler direkt i texten inom `{}`.", "code": "namn = \"Sam\"\nprint(f\"Hej {namn}!\")", "output": "Hej Sam!"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "antal = 3\nprint(f\"Jag har {antal} katter\")", "answer": "Jag har 3 katter", "explain": "`{antal}` byts ut mot variabelns värde."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(\"2\" + \"2\")", "answer": "22", "explain": "Med citattecken är det text, och `+` sätter ihop texter."},
+            {"type": "fill", "prompt": "Vad saknas för att `{stad}` ska bytas ut mot Lund?", "code": "stad = \"Lund\"\nprint(___\"Jag bor i {stad}\")", "accept": ["f", "F"], "explain": "Utan `f` skrivs klamrarna ut som vanlig text."},
+            {"type": "choice", "prompt": "Vad ger `len(\"hej\")`?", "options": ["hej", "3", "2"], "answer": 1, "explain": "`len()` räknar antalet tecken."},
+            {"type": "code", "prompt": "Använd en f-sträng för att skriva ut: Kim är 12 år", "starter": "namn = \"Kim\"\nålder = 12\n", "solution": "namn = \"Kim\"\nålder = 12\nprint(f\"{namn} är {ålder} år\")", "stdout": "Kim är 12 år", "requires": ["{"], "hint": "Börja med `print(f\"{namn} ...`"}
+          ]
+        },
+        {
+          "id": "jamfor",
+          "title": "Sant eller falskt",
+          "steps": [
+            {"type": "info", "title": "Jämföra värden", "text": "En jämförelse blir `True` (sant) eller `False` (falskt). `==` betyder lika med och `!=` betyder inte lika med.", "code": "print(5 > 3)\nprint(5 == 3)", "output": "True\nFalse"},
+            {"type": "choice", "prompt": "Vad är skillnaden mellan `=` och `==`?", "options": ["Ingen skillnad", "= sparar ett värde, == jämför två värden", "= jämför två värden, == sparar ett värde"], "answer": 1, "explain": "Ett tecken sparar, två tecken jämför."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "print(4 >= 4)", "answer": "True", "explain": "`>=` betyder större än eller lika med."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "ålder = 10\nprint(ålder > 5 and ålder < 9)", "answer": "False", "explain": "Med `and` måste båda delarna vara sanna. 10 är inte mindre än 9."},
+            {"type": "fill", "prompt": "Fyll i så att resultatet blir `True`.", "code": "print(\"katt\" ___ \"hund\")", "accept": ["!=", ">"], "explain": "`!=` är sant när värdena är olika."},
+            {"type": "code", "prompt": "Skriv ut om `tal` är större än 100. Resultatet ska bli True.", "starter": "tal = 150\n", "solution": "tal = 150\nprint(tal > 100)", "stdout": "True", "requires": [">"], "hint": "Lägg jämförelsen inuti `print()`."}
+          ]
+        },
+        {
+          "id": "if",
+          "title": "Om och annars",
+          "steps": [
+            {"type": "info", "title": "Låt programmet välja", "text": "Koden under `if` körs bara om villkoret är sant. Annars körs `else`. Raderna under ska ha fyra mellanslag i början.", "code": "grader = 25\nif grader > 20:\n    print(\"Varmt\")\nelse:\n    print(\"Svalt\")", "output": "Varmt"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "poäng = 4\nif poäng > 5:\n    print(\"Bra\")\nelse:\n    print(\"Försök igen\")", "answer": "Försök igen", "explain": "4 är inte större än 5, så `else` körs."},
+            {"type": "fill", "prompt": "Vilket tecken saknas i slutet av raden?", "code": "ålder = 20\nif ålder >= 18___\n    print(\"Vuxen\")", "accept": [":"], "explain": "En `if`-rad slutar alltid med kolon."},
+            {"type": "order", "prompt": "Bygg ett program som skriver Regn om `väder` är \"regn\", annars Sol.", "lines": ["väder = \"regn\"", "if väder == \"regn\":", "    print(\"Regn\")", "else:", "    print(\"Sol\")"], "explain": "Först variabeln, sedan `if` och till sist `else`."},
+            {"type": "output", "prompt": "`elif` testar ett villkor till. Vad skrivs ut?", "code": "n = 0\nif n > 0:\n    print(\"plus\")\nelif n < 0:\n    print(\"minus\")\nelse:\n    print(\"noll\")", "answer": "noll", "explain": "0 är varken större eller mindre än 0, så `else` körs."},
+            {"type": "code", "prompt": "Skriv ut Jämnt om `tal` är jämnt, annars Udda. Ett tal är jämnt om `tal % 2` är 0.", "starter": "tal = 7\n", "solution": "tal = 7\nif tal % 2 == 0:\n    print(\"Jämnt\")\nelse:\n    print(\"Udda\")", "stdout": "Udda", "requires": ["if", "else", "%"], "hint": "Börja med `if tal % 2 == 0:`"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Listor och loopar",
+      "lessons": [
+        {
+          "id": "listor",
+          "title": "Listor",
+          "steps": [
+            {"type": "info", "title": "Flera värden i en variabel", "text": "En lista skrivs inom `[]`. Varje plats har ett nummer, och Python börjar räkna på 0.", "code": "djur = [\"katt\", \"hund\", \"räv\"]\nprint(djur[0])", "output": "katt"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "färger = [\"röd\", \"grön\", \"blå\"]\nprint(färger[1])", "answer": "grön", "explain": "Plats 1 är det andra värdet, eftersom räkningen börjar på 0."},
+            {"type": "choice", "prompt": "Hur lägger du till 4 sist i listan `tal`?", "options": ["tal.append(4)", "tal + 4", "tal.add(4)"], "answer": 0, "explain": "`append` lägger till ett värde sist."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "tal = [5, 6]\ntal.append(7)\nprint(len(tal))", "answer": "3", "explain": "Listan har fått ett värde till, och `len()` räknar dem."},
+            {"type": "fill", "prompt": "Skriv ut det sista värdet med ett negativt nummer.", "code": "tal = [1, 2, 3]\nprint(tal[___])", "accept": ["-1"], "explain": "`-1` är alltid den sista platsen."},
+            {"type": "code", "prompt": "Lägg till \"ost\" sist i listan och skriv sedan ut hela listan.", "starter": "handla = [\"bröd\", \"mjölk\"]\n", "solution": "handla = [\"bröd\", \"mjölk\"]\nhandla.append(\"ost\")\nprint(handla)", "stdout": "['bröd', 'mjölk', 'ost']", "tests": "assert handla == ['bröd', 'mjölk', 'ost'], 'Listan handla ska innehålla bröd, mjölk och ost.'", "hint": "Använd `handla.append(...)`."}
+          ]
+        },
+        {
+          "id": "for",
+          "title": "for-loopar",
+          "steps": [
+            {"type": "info", "title": "Gör samma sak flera gånger", "text": "En `for`-loop går igenom värdena ett i taget. Variabeln får ett nytt värde varje varv.", "code": "for djur in [\"katt\", \"hund\"]:\n    print(djur)", "output": "katt\nhund"},
+            {"type": "output", "prompt": "`range(3)` ger 0, 1 och 2. Vad skrivs ut?", "code": "for i in range(3):\n    print(i)", "answer": "0\n1\n2", "explain": "`range(3)` börjar på 0 och slutar före 3."},
+            {"type": "choice", "prompt": "Vilka tal ger `range(1, 4)`?", "options": ["1, 2, 3, 4", "1, 2, 3", "0, 1, 2, 3"], "answer": 1, "explain": "Starttalet är med, men inte sluttalet."},
+            {"type": "order", "prompt": "Bygg ett program som summerar talen och skriver ut summan en gång.", "lines": ["summa = 0", "for tal in [1, 2, 3]:", "    summa = summa + tal", "print(summa)"], "explain": "Sista raden är inte indragen, så den körs efter loopen."},
+            {"type": "fill", "prompt": "Vilket ord saknas?", "code": "for bokstav ___ \"hej\":\n    print(bokstav)", "accept": ["in"], "explain": "Mönstret är `for namn in något:`."},
+            {"type": "code", "prompt": "Skriv ut talen 1 till 5 på varsin rad med en `for`-loop.", "starter": "", "solution": "for i in range(1, 6):\n    print(i)", "stdout": "1\n2\n3\n4\n5", "requires": ["for"], "hint": "Sluttalet i `range` är inte med, så du behöver 6."}
+          ]
+        },
+        {
+          "id": "while",
+          "title": "while-loopar",
+          "steps": [
+            {"type": "info", "title": "Fortsätt så länge något är sant", "text": "En `while`-loop körs om och om igen så länge villkoret är sant. Något i loopen måste ändras, annars tar den aldrig slut.", "code": "n = 1\nwhile n < 4:\n    print(n)\n    n = n + 1", "output": "1\n2\n3"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "n = 3\nwhile n > 0:\n    n = n - 1\nprint(n)", "answer": "0", "explain": "Loopen slutar när `n` har blivit 0. Sedan skrivs värdet ut."},
+            {"type": "choice", "prompt": "Vad är `n += 2` en kortare form av?", "options": ["n = 2", "n == n + 2", "n = n + 2"], "answer": 2, "explain": "`+=` ökar variabeln med värdet till höger."},
+            {"type": "choice", "prompt": "Vad händer här?", "code": "n = 1\nwhile n > 0:\n    n = n + 1", "options": ["Loopen körs en gång", "Loopen tar aldrig slut", "Loopen körs inte alls"], "answer": 1, "explain": "`n` växer hela tiden och är därför alltid större än 0."},
+            {"type": "fill", "prompt": "Vilket ord avbryter loopen direkt?", "code": "while True:\n    print(\"En gång\")\n    ___", "accept": ["break"], "explain": "`break` hoppar ut ur loopen."},
+            {"type": "code", "prompt": "Räkna ner från 5 till 1 med en `while`-loop. Skriv sedan ut Start!", "starter": "n = 5\n", "solution": "n = 5\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Start!\")", "stdout": "5\n4\n3\n2\n1\nStart!", "requires": ["while"], "hint": "Minska `n` med 1 i varje varv. Sista `print()` ska inte vara indragen."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Egna funktioner",
+      "lessons": [
+        {
+          "id": "funktioner",
+          "title": "Skapa en funktion",
+          "steps": [
+            {"type": "info", "title": "Ge din kod ett namn", "text": "Med `def` skapar du en funktion. Koden i den körs först när du anropar funktionen med parenteser.", "code": "def hälsa(namn):\n    print(f\"Hej {namn}\")\n\nhälsa(\"Noor\")", "output": "Hej Noor"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def ropa():\n    print(\"Hallå!\")\n\nropa()\nropa()", "answer": "Hallå!\nHallå!", "explain": "Funktionen anropas två gånger."},
+            {"type": "fill", "prompt": "Vilket ord skapar en funktion?", "code": "___ skratta():\n    print(\"Haha\")", "accept": ["def"], "explain": "`def` är kort för define, alltså definiera."},
+            {"type": "info", "title": "Skicka tillbaka ett svar", "text": "`return` lämnar tillbaka ett värde, så att resten av programmet kan använda det.", "code": "def dubbla(tal):\n    return tal * 2\n\nprint(dubbla(4))", "output": "8"},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def addera(a, b):\n    return a + b\n\nprint(addera(2, 3) * 10)", "answer": "50", "explain": "`addera(2, 3)` blir 5, och 5 * 10 är 50."},
+            {"type": "code", "prompt": "Skriv funktionen `area(bredd, höjd)` som returnerar bredden gånger höjden.", "starter": "def area(bredd, höjd):\n    ", "solution": "def area(bredd, höjd):\n    return bredd * höjd", "tests": "assert 'area' in globals(), 'Det finns ingen funktion som heter area.'\nassert area(2, 3) is not None, 'Funktionen lämnar inte tillbaka något. Använd return.'\nassert area(2, 3) == 6, f'area(2, 3) ska bli 6, men blev {area(2, 3)}.'\nassert area(5, 10) == 50, f'area(5, 10) ska bli 50, men blev {area(5, 10)}.'", "hint": "Använd `return` och `*`."}
+          ]
+        },
+        {
+          "id": "final",
+          "title": "Slutprovet",
+          "steps": [
+            {"type": "info", "title": "Nu använder du allt", "text": "Här kombinerar du variabler, val, loopar och funktioner. Ta en liten bit i taget och provkör ofta."},
+            {"type": "output", "prompt": "Vad skrivs ut?", "code": "def stora(tal):\n    svar = []\n    for t in tal:\n        if t > 10:\n            svar.append(t)\n    return svar\n\nprint(stora([4, 12, 30]))", "answer": "[12, 30]", "explain": "Bara talen som är större än 10 läggs i den nya listan."},
+            {"type": "code", "prompt": "Skriv `summa_jämna(tal)` som returnerar summan av alla jämna tal i listan.", "starter": "def summa_jämna(tal):\n    summa = 0\n    \n    return summa\n", "solution": "def summa_jämna(tal):\n    summa = 0\n    for t in tal:\n        if t % 2 == 0:\n            summa += t\n    return summa\n", "tests": "assert summa_jämna([1, 2, 3, 4]) == 6, f'summa_jämna([1, 2, 3, 4]) ska bli 6, men blev {summa_jämna([1, 2, 3, 4])}.'\nassert summa_jämna([]) == 0, 'En tom lista ska ge 0.'\nassert summa_jämna([1, 3]) == 0, 'En lista med bara udda tal ska ge 0.'", "hint": "Loopa över `tal` och testa varje tal med `% 2 == 0`."},
+            {"type": "code", "prompt": "Klassikern FizzBuzz: skriv ut talen 1 till 15. Byt tal delbara med 3 mot Fizz, med 5 mot Buzz och med både 3 och 5 mot FizzBuzz.", "starter": "for n in range(1, 16):\n    ", "solution": "for n in range(1, 16):\n    if n % 15 == 0:\n        print(\"FizzBuzz\")\n    elif n % 3 == 0:\n        print(\"Fizz\")\n    elif n % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(n)", "stdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz", "requires": ["for", "if"], "hint": "Testa båda först: ett tal som är delbart med 15 är delbart med både 3 och 5."}
+          ]
+        }
+      ]
+    }
+  ]
+}
