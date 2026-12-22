@@ -12,8 +12,8 @@ python3 -m http.server 8123 --bind 127.0.0.1
 
 ## Filer
 
-- `data/lessons.json`: Grunden, som alla gör först i tur och ordning.
-- `data/paths.json`: stigarna som öppnas efter Grunden.
+- `data/lessons.json`: Basics, som alla gör först i tur och ordning.
+- `data/paths.json`: stigarna som öppnas efter Basics.
 - `js/app.js`: startsidan, övningarna och lektionsflödet.
 - `js/map.js`: världskartan och vägen genom varje stig.
 - `js/art.js`: all grafik, ritad för Pylingo som SVG. En ny stig behöver en byggnad här och en plats i `PLACES` i `js/map.js`.

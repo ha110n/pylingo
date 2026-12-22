@@ -25,6 +25,7 @@ code { font-family: var(--mono); font-size: .92em; }
 
 .top, main { width: 100%; max-width: 38rem; margin: 0 auto; padding: 1rem 1.25rem; }
 .top { display: flex; align-items: center; gap: 1.25rem; }
+.sticky { position: sticky; top: 0; z-index: 2; background: var(--bg); }
 .logo { font-size: 1.35rem; font-weight: 800; color: var(--blue); margin-right: auto; }
 .stat { color: var(--muted); white-space: nowrap; }
 .stat b { color: var(--ink); }
@@ -51,6 +52,8 @@ main { padding-bottom: 4rem; }
 .place.locked .building { filter: grayscale(.8) brightness(.93); }
 .place.locked .tag { background: #e6eaf4; }
 .place .snake { position: absolute; width: 36%; right: -12%; bottom: -3%; }
+
+.padlock { position: absolute; width: 24%; right: 8%; bottom: 2%; }
 
 .trail li { left: 0; width: 100%; }
 .stop { display: flex; align-items: center; gap: .8rem; transform: translateY(-50%); padding-left: calc(20% - 2.1rem); pointer-events: none; }
