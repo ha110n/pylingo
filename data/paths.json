@@ -250,7 +250,7 @@
     },
     {
       "id": "dict",
-      "title": "Ordböcker",
+      "title": "Dictionary",
       "about": "Slå upp värden med namn i stället för platsnummer.",
       "opensAt": 10,
       "levels": [
@@ -258,11 +258,11 @@
           "title": "Slå upp ett värde",
           "requires": [],
           "steps": [
-            {"type": "info", "title": "Nyckel och värde", "text": "En ordbok skrivs inom `{}`. Varje nyckel hör ihop med ett värde, och du slår upp värdet med nyckeln.", "code": "ålder = {\"Ada\": 12, \"Bo\": 9}\nprint(ålder[\"Bo\"])", "output": "9"},
+            {"type": "info", "title": "Nyckel och värde", "text": "En dictionary, ordbok på svenska, skrivs inom `{}`. Varje nyckel hör ihop med ett värde, och du slår upp värdet med nyckeln.", "code": "ålder = {\"Ada\": 12, \"Bo\": 9}\nprint(ålder[\"Bo\"])", "output": "9"},
             {"type": "output", "prompt": "Vad skrivs ut?", "code": "pris = {\"te\": 20, \"kaffe\": 30}\nprint(pris[\"te\"] + pris[\"kaffe\"])", "answer": "50", "explain": "20 + 30 är 50."},
             {"type": "choice", "prompt": "Vad är nyckeln i `{\"färg\": \"blå\"}`?", "options": ["\"färg\"", "\"blå\"", "Båda"], "answer": 0, "explain": "Nyckeln står före kolon och värdet efter."},
             {"type": "fill", "prompt": "Slå upp huvudstaden i Norge.", "code": "stad = {\"Norge\": \"Oslo\", \"Island\": \"Reykjavik\"}\nprint(stad[___])", "accept": ["\"Norge\"", "'Norge'"], "explain": "Nyckeln är en text och behöver citattecken."},
-            {"type": "code", "prompt": "Skapa ordboken `katt` med nyckeln \"namn\" och värdet \"Misse\", och nyckeln \"ålder\" och värdet 3. Skriv ut namnet.", "starter": "", "solution": "katt = {\"namn\": \"Misse\", \"ålder\": 3}\nprint(katt[\"namn\"])", "hint": "Sätt komma mellan paren: `{\"namn\": \"Misse\", \"ålder\": 3}`.", "stdout": "Misse", "tests": "assert 'katt' in globals(), 'Det finns ingen ordbok som heter katt.'\nassert katt == {'namn': 'Misse', 'ålder': 3}, 'Ordboken ska ha nycklarna namn och ålder med värdena Misse och 3.'"}
+            {"type": "code", "prompt": "Skapa en dictionary som heter `katt`, med nyckeln \"namn\" och värdet \"Misse\", och nyckeln \"ålder\" och värdet 3. Skriv ut namnet.", "starter": "", "solution": "katt = {\"namn\": \"Misse\", \"ålder\": 3}\nprint(katt[\"namn\"])", "hint": "Sätt komma mellan paren: `{\"namn\": \"Misse\", \"ålder\": 3}`.", "stdout": "Misse", "tests": "assert 'katt' in globals(), 'Det finns ingen dictionary som heter katt.'\nassert katt == {'namn': 'Misse', 'ålder': 3}, 'Din dictionary ska ha nycklarna namn och ålder med värdena Misse och 3.'"}
           ]
         },
         {
@@ -277,7 +277,7 @@
           ]
         },
         {
-          "title": "Loopa över en ordbok",
+          "title": "Loopa över en dictionary",
           "requires": ["for-2"],
           "steps": [
             {"type": "info", "title": "Nyckel och värde samtidigt", "text": "`items()` ger både nyckeln och värdet i varje varv.", "code": "pris = {\"te\": 20, \"kaka\": 15}\nfor vara, kr in pris.items():\n    print(vara, kr)", "output": "te 20\nkaka 15"},
@@ -292,8 +292,8 @@
           "steps": [
             {"type": "info", "title": "En räknare per nyckel", "text": "Med `get(nyckel, 0) + 1` kan du räkna hur många gånger något förekommer.", "code": "antal = {}\nfor b in \"anna\":\n    antal[b] = antal.get(b, 0) + 1\nprint(antal)", "output": "{'a': 2, 'n': 2}"},
             {"type": "choice", "prompt": "Varför behövs 0 i `antal.get(b, 0) + 1`?", "options": ["Första gången finns inte nyckeln än", "Alla räknare nollställs", "Python börjar alltid på 0"], "answer": 0, "explain": "Då används 0 som startvärde i stället för att programmet kraschar."},
-            {"type": "order", "prompt": "Räkna hur många gånger varje ord förekommer.", "lines": ["antal = {}", "for o in [\"ja\", \"nej\", \"ja\"]:", "    antal[o] = antal.get(o, 0) + 1", "print(antal)"], "explain": "Den tomma ordboken skapas före loopen."},
-            {"type": "code", "prompt": "Skriv `räkna(lista)` som returnerar en ordbok med hur många gånger varje värde förekommer.", "starter": "def räkna(lista):\n    antal = {}\n    \n    return antal\n", "solution": "def räkna(lista):\n    antal = {}\n    for x in lista:\n        antal[x] = antal.get(x, 0) + 1\n    return antal\n", "hint": "Loopa över listan och öka räknaren för varje värde.", "tests": "assert räkna(['ja', 'nej', 'ja']) == {'ja': 2, 'nej': 1}, \"räkna(['ja', 'nej', 'ja']) ska ge ja: 2 och nej: 1.\"\nassert räkna([]) == {}, 'En tom lista ska ge en tom ordbok.'"}
+            {"type": "order", "prompt": "Räkna hur många gånger varje ord förekommer.", "lines": ["antal = {}", "for o in [\"ja\", \"nej\", \"ja\"]:", "    antal[o] = antal.get(o, 0) + 1", "print(antal)"], "explain": "En tom dictionary skapas före loopen."},
+            {"type": "code", "prompt": "Skriv `räkna(lista)` som returnerar en dictionary med hur många gånger varje värde förekommer.", "starter": "def räkna(lista):\n    antal = {}\n    \n    return antal\n", "solution": "def räkna(lista):\n    antal = {}\n    for x in lista:\n        antal[x] = antal.get(x, 0) + 1\n    return antal\n", "hint": "Loopa över listan och öka räknaren för varje värde.", "tests": "assert räkna(['ja', 'nej', 'ja']) == {'ja': 2, 'nej': 1}, \"räkna(['ja', 'nej', 'ja']) ska ge ja: 2 och nej: 1.\"\nassert räkna([]) == {}, 'En tom lista ska ge en tom dictionary.'"}
           ]
         }
       ]
@@ -308,7 +308,7 @@
           "title": "Läs felmeddelanden",
           "requires": [],
           "steps": [
-            {"type": "info", "title": "Felet berättar vad som hände", "text": "Varje fel har ett namn. `ValueError` betyder att värdet har fel innehåll, `TypeError` att typerna inte passar ihop och `KeyError` att en nyckel saknas i en ordbok. Med `int()` gör du om text till tal.", "code": "print(int(\"42\") + 1)", "output": "43"},
+            {"type": "info", "title": "Felet berättar vad som hände", "text": "Varje fel har ett namn. `ValueError` betyder att värdet har fel innehåll, `TypeError` att typerna inte passar ihop och `KeyError` att en nyckel saknas i en dictionary. Med `int()` gör du om text till tal.", "code": "print(int(\"42\") + 1)", "output": "43"},
             {"type": "choice", "prompt": "Vilket fel ger `int(\"hej\")`?", "options": ["ValueError", "IndexError", "NameError"], "answer": 0, "explain": "Texten hej går inte att göra om till ett tal."},
             {"type": "choice", "prompt": "Vilket fel ger `[1, 2][5]`?", "options": ["IndexError", "KeyError", "TypeError"], "answer": 0, "explain": "Listan har ingen plats 5."},
             {"type": "choice", "prompt": "Vilket fel ger `\"3\" + 4`?", "options": ["TypeError", "ValueError", "SyntaxError"], "answer": 0, "explain": "Det går inte att lägga ihop text och tal."},
@@ -391,7 +391,7 @@
           "steps": [
             {"type": "info", "title": "Två anrop i samma funktion", "text": "I Fibonaccis talföljd är varje tal summan av de två före: 0, 1, 1, 2, 3, 5, 8.", "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(6))", "output": "8"},
             {"type": "choice", "prompt": "Varför blir `fib(40)` långsam?", "options": ["Samma svar räknas ut om och om igen", "Talen är för stora", "Python klarar inte 40 anrop"], "answer": 0, "explain": "`fib(38)` räknas till exempel ut både för `fib(40)` och `fib(39)`."},
-            {"type": "info", "title": "Kom ihåg svaren", "text": "Spara uträknade svar i en ordbok, så behöver varje svar bara räknas ut en gång.", "code": "minne = {0: 0, 1: 1}\n\ndef fib(n):\n    if n not in minne:\n        minne[n] = fib(n - 1) + fib(n - 2)\n    return minne[n]\n\nprint(fib(50))", "output": "12586269025"},
+            {"type": "info", "title": "Kom ihåg svaren", "text": "Spara uträknade svar i en dictionary, så behöver varje svar bara räknas ut en gång.", "code": "minne = {0: 0, 1: 1}\n\ndef fib(n):\n    if n not in minne:\n        minne[n] = fib(n - 1) + fib(n - 2)\n    return minne[n]\n\nprint(fib(50))", "output": "12586269025"},
             {"type": "code", "prompt": "Du går uppför en trappa med 1 eller 2 steg i taget. Skriv `sätt(n)` som returnerar på hur många sätt man kan gå n steg. sätt(1) är 1 och sätt(2) är 2.", "starter": "def sätt(n):\n    ", "solution": "def sätt(n):\n    if n <= 2:\n        return n\n    return sätt(n - 1) + sätt(n - 2)", "hint": "Det sista klivet är 1 eller 2 steg, så lägg ihop `sätt(n - 1)` och `sätt(n - 2)`.", "tests": "assert sätt(1) == 1, 'sätt(1) ska vara 1.'\nassert sätt(2) == 2, 'sätt(2) ska vara 2.'\nassert sätt(4) == 5, f'sätt(4) ska bli 5, men blev {sätt(4)}.'\nassert sätt(10) == 89, 'sätt(10) ska bli 89.'"}
           ]
         }
