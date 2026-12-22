@@ -39,6 +39,9 @@ export const snake = `<svg class="snake" viewBox="-30 -52 60 56" aria-hidden="tr
   <ellipse cx="0" cy="-37" rx="14" ry="12" fill="#5f8ff7"/>${face(0, -38, 6)}
   <path d="M0-30v4m0 0l-2.5 3m2.5-3l2.5 3" stroke="#ff6b81" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>`;
 
+export const padlock = `<svg class="padlock" viewBox="0 0 30 34" aria-hidden="true"><path d="M8 16v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="7.5"/><path d="M8 16v-5a7 7 0 0 1 14 0v5" fill="none" stroke="${INK}" stroke-width="4"/>
+  <rect x="2" y="14" width="26" height="19" rx="6" fill="#ffd043" stroke="#fff" stroke-width="2"/><circle cx="15" cy="22" r="2.6" fill="${INK}"/><path d="M15 23v5" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
 // ---------- En byggnad per stig ----------
 
 const sign = (s, x = 0, y = -8, w = 34) =>

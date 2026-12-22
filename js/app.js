@@ -66,27 +66,29 @@ function home() {
   const latest = progress.done.map((id) => levels.get(id)?.path).filter(Boolean).at(-1);
   const places = [
     {
-      id: "grund", title: "Grunden", open: true, done: ready, current: !ready || !latest, onclick: showBase,
+      id: "grund", title: "Basics", open: true, done: ready, current: !ready || !latest, onclick: showBase,
       status: ready ? "Klar" : baseDone ? `${baseDone} av ${lessons.length} klara` : "Börja här",
     },
     ...paths.map((path) => ({
       id: path.id, title: path.title, open: ready && !levelsLeft(path), done: path.levels.every(isDone),
-      current: ready && path === latest, onclick: () => showPath(path), status: ready ? pathStatus(path) : "Efter Grunden",
+      current: ready && path === latest, onclick: () => showPath(path), status: ready ? pathStatus(path) : "Efter Basics",
     })),
   ];
   show(
-    h("header", { className: "top" }, h("span", { className: "logo" }, "Pylingo"), stats()),
+    h("header", { className: "top sticky" }, h("span", { className: "logo" }, "Pylingo"), stats()),
     h("main", { className: "home" },
       h("h1", {}, ready ? "Välj en stig" : "Lär dig Python, lite i taget"),
       h("p", { className: "lead" }, ready
-        ? "Öva på det du vill. Vissa nivåer öppnas när du är ikapp på en annan stig."
-        : "Klara Grunden, så öppnas resten av världen."),
+        ? "Du bestämmer ordningen. Det som har hänglås öppnas när du har övat mer."
+        : "Börja i mitten. När Basics är klar väljer du själv vart du går."),
       worldMap(places)));
+  // Kartan är hög, så börja där ormen står.
+  app.querySelector(".world .current").scrollIntoView({ block: "center" });
 }
 
 function showTrail(title, about, map) {
   show(
-    h("header", { className: "top" },
+    h("header", { className: "top sticky" },
       h("button", { className: "back", onclick: home }, "← Kartan"),
       h("span", { className: "spacer" }), stats()),
     h("main", { className: "home" }, h("h1", {}, title), h("p", { className: "lead" }, about), map));
@@ -103,11 +105,11 @@ function showBase() {
       title: lesson.title, badge: String(lessons.indexOf(lesson) + 1), open,
       look: done ? "done" : open ? "next" : "locked",
       state: done ? "Öva igen" : open ? (progress.done.length ? "Fortsätt här" : "Börja här") : "Låst",
-      // Den som just blev klar med Grunden kommer till världskartan.
+      // Den som just blev klar med Basics kommer till världskartan.
       onclick: () => startLesson(lesson, () => (next && lessons.every(isDone) ? home() : showBase())),
     };
   })]);
-  showTrail("Grunden", "Här lär du dig det som alla stigar bygger på.", trailMap("grund", stops));
+  showTrail("Basics", "Här lär du dig det som alla stigar bygger på.", trailMap("grund", stops));
 }
 
 // ---------- Stigarna ----------
@@ -431,7 +433,7 @@ function startLesson(lesson, back) {
     const opened = [...lockedBefore].filter((l) => !lockedLevels().has(l) && l.path !== lesson.path && !closedBefore.includes(l.path));
     const newPaths = closedBefore.filter((p) => !levelsLeft(p)).map((p) => p.title);
     const unlocked = [...(newPaths.length ? [`stigen ${newPaths.join(" och ")}`] : []), ...opened.map(levelName)];
-    const news = !baseBefore && lessons.every(isDone) ? "Grunden är klar! Nu väljer du själv vilken stig du vill gå."
+    const news = !baseBefore && lessons.every(isDone) ? "Basics är klar! Nu väljer du själv vilken stig du vill gå."
       : unlocked.length ? `Du låste upp ${unlocked.join(" och ")}.` : null;
     const streak = currentStreak();
     show(h("main", { className: "finish" },
