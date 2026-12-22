@@ -301,19 +301,30 @@ const kinds = {
   },
 };
 
+// execCommand är gammalt men behövs: setRangeText tömmer webbläsarens ångra-historik.
+function insert(t, text) {
+  if (!document.execCommand("insertText", false, text)) t.setRangeText(text, t.selectionStart, t.selectionEnd, "end");
+}
+
 let escapeTab = false;
 function editorKeys(e) {
   const t = e.target;
   if (e.key === "Escape") { escapeTab = true; return; }
   if (e.key === "Tab" && !e.shiftKey && !escapeTab) {
     e.preventDefault();
-    t.setRangeText("    ", t.selectionStart, t.selectionEnd, "end");
+    insert(t, "    ");
+  } else if (e.key === "Backspace" && !e.metaKey && !e.ctrlKey && !e.altKey && t.selectionStart === t.selectionEnd) {
+    // I indraget tar baksteg bort lika mycket som Tabb lägger till. Webbläsaren raderar markeringen, så ångra fungerar.
+    const before = t.value.slice(0, t.selectionStart).split("\n").pop();
+    if (/^ +$/.test(before)) {
+      t.setSelectionRange(t.selectionStart - ((before.length - 1) % 4 + 1), t.selectionStart);
+    }
   } else if (e.key === "Enter" && !e.metaKey && !e.ctrlKey) {
     // Behåll indraget, och öka det efter kolon.
     e.preventDefault();
     const line = t.value.slice(0, t.selectionStart).split("\n").pop();
     const indent = line.match(/^ */)[0] + (line.trimEnd().endsWith(":") ? "    " : "");
-    t.setRangeText("\n" + indent, t.selectionStart, t.selectionEnd, "end");
+    insert(t, "\n" + indent);
   }
   if (e.key !== "Shift") escapeTab = false;
 }
