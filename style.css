@@ -53,7 +53,10 @@ main { padding-bottom: 4rem; }
 .place.locked .tag { background: #e6eaf4; }
 .place .snake { position: absolute; width: 36%; right: -12%; bottom: -3%; }
 
-.padlock { position: absolute; width: 24%; right: 8%; bottom: 2%; }
+.house .padlock { position: absolute; width: 24%; right: 8%; bottom: 2%; }
+.cap .padlock { width: 1.9rem; }
+.place.locked, .key.locked { cursor: default; }
+:is(.place.locked, .stop.locked):hover .padlock { animation: rattle .45s ease-in-out; }
 
 .trail li { left: 0; width: 100%; }
 .stop { display: flex; align-items: center; gap: .8rem; transform: translateY(-50%); padding-left: calc(20% - 2.1rem); pointer-events: none; }
@@ -81,6 +84,7 @@ main { padding-bottom: 4rem; }
 .snake { animation: bob 1.8s ease-in-out infinite; }
 .spin { animation: spin 14s linear infinite; }
 @keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes rattle { 20%, 60% { transform: rotate(-13deg); } 40%, 80% { transform: rotate(13deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .link { border: 0; background: none; padding: .1rem 0; color: var(--blue); font-weight: 700; text-decoration: underline; text-align: left; }
