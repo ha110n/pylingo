@@ -187,11 +187,14 @@ export function trailMap(id, stops, { dusk = false } = {}) {
     } else {
       li.className = `stop ${s.left ? "" : "right"} ${s.look}`;
       const key = button(`key ${s.look}`, `${s.title}. ${s.state}`, s.open, s.onclick);
-      key.append(span("cap", s.look === "done" ? "✓" : s.badge));
+      const cap = span("cap", s.look === "done" ? "✓" : s.badge);
+      if (s.look === "locked") cap.innerHTML = padlock;
+      key.append(cap);
       if (s === here) key.insertAdjacentHTML("beforeend", snake);
       const tag = document.createElement("div");
       tag.className = "tag";
-      tag.append(span("name", s.title), span("status", s.state));
+      tag.append(span("name", s.title));
+      if (s.look !== "locked") tag.append(span("status", s.state)); // Hänglåset visar att nivån är låst. Skärmläsare får det i knappens namn.
       if (s.note) tag.append(s.note);
       if (s.open) tag.addEventListener("click", s.onclick); // Större klickyta. Tangentbordet använder knappen.
       li.append(key, tag);
