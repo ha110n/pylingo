@@ -1,4 +1,5 @@
 import { preload, runPython } from "./runner.js";
+import { trailMap, worldMap } from "./map.js";
 import { completeLesson, currentStreak, progress } from "./progress.js";
 
 const app = document.getElementById("app");
@@ -50,13 +51,6 @@ function show(...nodes) {
 
 const isDone = (lesson) => progress.done.includes(lesson.id);
 
-function lessonButton({ badge, title, state, look, open, onclick }) {
-  return h("button", { className: `lesson ${look}`, disabled: !open, onclick },
-    h("span", { className: "badge", "aria-hidden": "true" }, look === "done" ? "✓" : badge),
-    h("span", { className: "name" }, title),
-    h("span", { className: "state" }, state));
-}
-
 function stats() {
   const streak = currentStreak();
   return [
@@ -66,43 +60,54 @@ function stats() {
 }
 
 function home() {
-  const next = lessons.find((l) => !isDone(l));
+  const baseDone = lessons.filter(isDone).length;
+  const ready = baseDone === lessons.length;
+  // Ormen står på den stig där man senast klarade en nivå.
+  const latest = progress.done.map((id) => levels.get(id)?.path).filter(Boolean).at(-1);
+  const places = [
+    {
+      id: "grund", title: "Grunden", open: true, done: ready, current: !ready || !latest, onclick: showBase,
+      status: ready ? "Klar" : baseDone ? `${baseDone} av ${lessons.length} klara` : "Börja här",
+    },
+    ...paths.map((path) => ({
+      id: path.id, title: path.title, open: ready && !levelsLeft(path), done: path.levels.every(isDone),
+      current: ready && path === latest, onclick: () => showPath(path), status: ready ? pathStatus(path) : "Efter Grunden",
+    })),
+  ];
   show(
     h("header", { className: "top" }, h("span", { className: "logo" }, "Pylingo"), stats()),
-    h("main", { className: "home" }, next
-      ? [h("h1", {}, "Lär dig Python, lite i taget"),
-         h("p", { className: "lead" },
-           `${lessons.filter(isDone).length} av ${lessons.length} lektioner klara i Grunden. Sedan väljer du din egen stig.`),
-         baseCourse(next),
-         h("section", { className: "unit" },
-           h("h2", {}, "Stigar som öppnas efter Grunden"),
-           h("p", { className: "lead" }, paths.filter((p) => !p.opensAt).map((p) => p.title).join(", ")))]
-      : [h("h1", {}, "Välj en stig"),
-         h("p", { className: "lead" }, "Öva på det du vill. Vissa nivåer öppnas när du är ikapp på en annan stig."),
-         h("div", { className: "cards" }, paths.filter((p) => !p.opensAt).map(pathCard)),
-         h("section", { className: "unit" },
-           h("h2", {}, "Avancerade stigar"),
-           h("p", { className: "lead" }, "De öppnas när du har klarat tillräckligt många nivåer på basstigarna."),
-           h("div", { className: "cards" }, paths.filter((p) => p.opensAt).map(pathCard))),
-         h("details", { className: "unit" }, h("summary", {}, "Repetera Grunden"), baseCourse(null))]));
+    h("main", { className: "home" },
+      h("h1", {}, ready ? "Välj en stig" : "Lär dig Python, lite i taget"),
+      h("p", { className: "lead" }, ready
+        ? "Öva på det du vill. Vissa nivåer öppnas när du är ikapp på en annan stig."
+        : "Klara Grunden, så öppnas resten av världen."),
+      worldMap(places)));
 }
 
-function baseCourse(next) {
-  let n = 0;
-  return units.map((unit) =>
-    h("section", { className: "unit" },
-      h("h2", {}, unit.title),
-      h("ol", { className: "path" }, unit.lessons.map((lesson) => {
-        n++;
-        const done = isDone(lesson);
-        const open = done || lesson === next;
-        return h("li", {}, lessonButton({
-          badge: String(n), title: lesson.title, open,
-          look: done ? "done" : open ? "next" : "locked",
-          state: done ? "Klar" : open ? (progress.done.length ? "Fortsätt här" : "Börja här") : "Låst",
-          onclick: () => startLesson(lesson, home),
-        }));
-      }))));
+function showTrail(title, about, map) {
+  show(
+    h("header", { className: "top" },
+      h("button", { className: "back", onclick: home }, "← Kartan"),
+      h("span", { className: "spacer" }), stats()),
+    h("main", { className: "home" }, h("h1", {}, title), h("p", { className: "lead" }, about), map));
+  const next = map.querySelector(".stop.next");
+  if (next && next.getBoundingClientRect().bottom > innerHeight) next.scrollIntoView({ block: "center" });
+}
+
+function showBase() {
+  const next = lessons.find((l) => !isDone(l));
+  const stops = units.flatMap((unit) => [{ sign: unit.title }, ...unit.lessons.map((lesson) => {
+    const done = isDone(lesson);
+    const open = done || lesson === next;
+    return {
+      title: lesson.title, badge: String(lessons.indexOf(lesson) + 1), open,
+      look: done ? "done" : open ? "next" : "locked",
+      state: done ? "Öva igen" : open ? (progress.done.length ? "Fortsätt här" : "Börja här") : "Låst",
+      // Den som just blev klar med Grunden kommer till världskartan.
+      onclick: () => startLesson(lesson, () => (next && lessons.every(isDone) ? home() : showBase())),
+    };
+  })]);
+  showTrail("Grunden", "Här lär du dig det som alla stigar bygger på.", trailMap("grund", stops));
 }
 
 // ---------- Stigarna ----------
@@ -121,52 +126,33 @@ function lockedLevels() {
     !isDone(l) && (levelsLeft(p) || missingFor(l).length || (i > 0 && !isDone(p.levels[i - 1]))))));
 }
 
-function pathCard(path) {
+function pathStatus(path) {
   const left = levelsLeft(path);
-  if (left) {
-    return h("button", { className: "card", disabled: true },
-      h("span", { className: "name" }, path.title),
-      h("span", { className: "about" }, path.about),
-      h("progress", { max: path.opensAt, value: basicDone(), "aria-label": `${basicDone()} av ${path.opensAt} nivåer mot att öppna stigen` }),
-      h("span", { className: "status waiting" }, `Låst. ${left} ${left === 1 ? "nivå" : "nivåer"} kvar på basstigarna`));
-  }
+  if (left) return `${left} ${left === 1 ? "basnivå" : "basnivåer"} kvar`;
   const next = path.levels.find((l) => !isDone(l));
-  const missing = next ? missingFor(next) : [];
-  const count = path.levels.filter(isDone).length;
-  return h("button", { className: "card", onclick: () => showPath(path) },
-    h("span", { className: "name" }, path.title),
-    h("span", { className: "about" }, path.about),
-    h("progress", { max: path.levels.length, value: count, "aria-label": `${count} av ${path.levels.length} nivåer klara` }),
-    h("span", { className: `status ${missing.length ? "waiting" : ""}` },
-      !next ? "Hela stigen är klar"
-        : missing.length ? `Klara först: ${missing.map(levelName).join(" och ")}`
-        : `Nästa: ${next.title}`));
+  if (!next) return "Klar";
+  const missing = missingFor(next);
+  if (missing.length) return `Väntar på ${missing.map((l) => l.path.title).join(" och ")}`;
+  return `${path.levels.filter(isDone).length} av ${path.levels.length} klara`;
 }
 
 function showPath(path) {
   const next = path.levels.find((l) => !isDone(l));
-  show(
-    h("header", { className: "top" },
-      h("button", { className: "back", onclick: home }, "← Hem"),
-      h("span", { className: "spacer" }), stats()),
-    h("main", { className: "home" },
-      h("h1", {}, path.title),
-      h("p", { className: "lead" }, path.about),
-      h("ol", { className: "path unit" }, path.levels.map((level) => {
-        const done = isDone(level);
-        const missing = done ? [] : missingFor(level);
-        const open = done || (level === next && !missing.length);
-        return h("li", {},
-          lessonButton({
-            badge: String(level.number), title: level.title, open,
-            look: done ? "done" : open ? "next" : "locked",
-            state: done ? "Öva igen" : open ? "Börja här" : "Låst",
-            onclick: () => startLesson(level, () => showPath(path)),
-          }),
-          missing.length ? h("p", { className: "needs" }, "Klara först: ",
-            missing.flatMap((m, i) => [i ? " och " : "",
-              h("button", { className: "link", onclick: () => showPath(m.path) }, levelName(m))])) : null);
-      }))));
+  const stops = path.levels.map((level) => {
+    const done = isDone(level);
+    const missing = done ? [] : missingFor(level);
+    const open = done || (level === next && !missing.length);
+    return {
+      title: level.title, badge: String(level.number), open,
+      look: done ? "done" : open ? "next" : "locked",
+      state: done ? "Öva igen" : open ? "Börja här" : "Låst",
+      onclick: () => startLesson(level, () => showPath(path)),
+      note: missing.length ? h("span", { className: "needs" }, "Klara först: ",
+        missing.flatMap((m, i) => [i ? " och " : "",
+          h("button", { className: "link", onclick: () => (levelsLeft(m.path) ? home() : showPath(m.path)) }, levelName(m))])) : null,
+    };
+  });
+  showTrail(path.title, path.about, trailMap(path.id, stops, { dusk: Boolean(path.opensAt) }));
 }
 
 // ---------- Övningstyper ----------
