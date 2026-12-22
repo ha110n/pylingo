@@ -51,18 +51,49 @@ def check(step):
         raise AssertionError(f"okänd typ {kind}")
 
 
+def load(name):
+    return json.loads((ROOT / "data" / name).read_text("utf-8"))
+
+
+paths = load("paths.json")["paths"]
+base = [(lesson["id"], lesson) for unit in load("lessons.json")["units"] for lesson in unit["lessons"]]
+levels = [(f"{p['id']}-{n}", level) for p in paths for n, level in enumerate(p["levels"], 1)]
+ids = [i for i, _ in base + levels]
+assert len(set(ids)) == len(ids), "dubbla id"
+
 failed = total = 0
-ids = set()
-for unit in json.loads((ROOT / "data/lessons.json").read_text("utf-8"))["units"]:
-    for lesson in unit["lessons"]:
-        assert lesson["id"] not in ids, f"dubbelt id {lesson['id']}"
-        ids.add(lesson["id"])
-        for i, step in enumerate(lesson["steps"], 1):
-            total += 1
-            try:
-                check(step)
-            except AssertionError as e:
-                failed += 1
-                print(f"FEL {lesson['id']} steg {i}: {e}")
-print(f"{len(ids)} lektioner, {total} steg, {failed} fel")
+for lesson_id, lesson in base + levels:
+    for i, step in enumerate(lesson["steps"], 1):
+        total += 1
+        try:
+            check(step)
+        except AssertionError as e:
+            failed += 1
+            print(f"FEL {lesson_id} steg {i}: {e}")
+
+# Alla nivåer måste gå att låsa upp, annars väntar två stigar på varandra.
+basic = {f"{p['id']}-{n}" for p in paths if "opensAt" not in p for n in range(1, len(p["levels"]) + 1)}
+for p in paths:
+    if "opensAt" not in p:
+        assert all(r in basic for level in p["levels"] for r in level["requires"]), \
+            f"basstigen {p['id']} kräver en avancerad nivå"
+done = set()
+progress = True
+while progress:
+    progress = False
+    for p in paths:
+        if len(done & basic) < p.get("opensAt", 0):
+            continue
+        for n, level in enumerate(p["levels"], 1):
+            level_id = f"{p['id']}-{n}"
+            if level_id not in done and (n == 1 or f"{p['id']}-{n - 1}" in done) \
+                    and all(r in done for r in level["requires"]):
+                done.add(level_id)
+                progress = True
+stuck = [i for i, _ in levels if i not in done]
+if stuck:
+    failed += 1
+    print("FEL går aldrig att låsa upp:", ", ".join(stuck))
+
+print(f"{len(base)} lektioner, {len(levels)} nivåer, {total} steg, {failed} fel")
 sys.exit(bool(failed))
