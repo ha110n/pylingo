@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --bg: #eef3fc; --surface: #fff; --ink: #14213d; --muted: #52607d; --line: #c9d5ec;
+  --blue: #2453c9; --blue-dark: #183a91; --yellow: #ffd043; --yellow-dark: #c99700;
+  --good: #14693f; --good-bg: #d9f4e4; --bad: #a3291f; --bad-bg: #fde5e1;
+  --code-bg: #14213d; --code-ink: #edf2ff;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.0625rem/1.5 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+}
+h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
+h1 { font-size: 1.6rem; line-height: 1.25; text-wrap: balance; }
+h1:focus { outline: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--yellow-dark); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .92em; }
+:is(p, h1) > code { background: #dbe5fa; border-radius: 5px; padding: .08em .3em; }
+.loading { padding: 3rem; text-align: center; }
+
+.top, main { width: 100%; max-width: 40rem; margin: 0 auto; padding: 1rem 1.25rem; }
+.top { display: flex; align-items: center; gap: 1.25rem; }
+.logo { font-size: 1.35rem; font-weight: 800; color: var(--blue); margin-right: auto; }
+.stat { color: var(--muted); white-space: nowrap; }
+.stat b { color: var(--ink); }
+.lead { color: var(--muted); margin-top: .35rem; }
+main { padding-bottom: 4rem; }
+
+/* Lektionsvägen */
+.unit { margin-top: 2.25rem; }
+.unit h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+.path { list-style: none; position: relative; display: grid; gap: .75rem; }
+.path::before {
+  content: ""; position: absolute; left: 2.35rem; top: 1.5rem; bottom: 1.5rem;
+  border-left: 4px dotted var(--line);
+}
+.lesson {
+  position: relative; width: 100%; display: flex; align-items: center; gap: 1rem; text-align: left;
+  padding: .7rem 1rem; border: 2px solid transparent; border-radius: 18px; background: none;
+}
+.lesson .badge {
+  flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 800; background: #dde5f4; color: var(--muted);
+}
+.lesson .name { font-weight: 700; flex: 1; }
+.lesson .state { font-size: .9rem; color: var(--muted); }
+.lesson.done .badge { background: var(--blue); color: #fff; }
+.lesson.next { background: var(--surface); border-color: var(--blue); }
+.lesson.next .badge { background: var(--yellow); color: var(--ink); }
+.lesson.next .state { color: var(--blue); font-weight: 700; }
+.lesson.locked { color: var(--muted); }
+.lesson:not(:disabled):hover { background: var(--surface); }
+
+/* Övningar */
+.close { border: 0; background: none; font-size: 1.2rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--muted); }
+.close:hover { background: #dde5f4; }
+progress { flex: 1; height: .9rem; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: #d5dff2; }
+progress::-webkit-progress-bar { background: #d5dff2; }
+progress::-webkit-progress-value { background: var(--yellow); border-radius: 99px; transition: width .3s; }
+progress::-moz-progress-bar { background: var(--yellow); }
+.step, .work, .work > div { display: grid; gap: 1.1rem; min-width: 0; }
+.label { font-size: .9rem; font-weight: 700; color: var(--muted); }
+.work .label { margin-bottom: .4rem; }
+pre { margin: 0; font: 1rem/1.6 var(--mono); overflow-x: auto; white-space: pre; }
+.code, .editor { background: var(--code-bg); color: var(--code-ink); border-radius: 14px; padding: 1rem 1.15rem; }
+.code code { font-size: 1em; }
+.console { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: .8rem 1.05rem; white-space: pre-wrap; max-height: 16rem; overflow-y: auto; }
+.console.has-error { border-color: var(--bad); color: var(--bad); }
+.editor, .answer { width: 100%; border: 2px solid transparent; font: 1rem/1.6 var(--mono); resize: vertical; }
+.editor { caret-color: var(--yellow); tab-size: 4; }
+.answer { background: var(--surface); border-color: var(--line); border-radius: 14px; padding: .8rem 1.05rem; }
+.blank { font: inherit; background: #26375f; color: var(--yellow); border: 0; border-bottom: 3px solid var(--yellow); border-radius: 6px 6px 0 0; padding: 0 .4rem; }
+.options { display: grid; gap: .7rem; }
+.option, .chip {
+  background: var(--surface); border: 2px solid var(--line); border-radius: 14px;
+  padding: .75rem 1rem; text-align: left; font-family: var(--mono); font-size: 1rem;
+}
+.option:hover, .chip:hover { border-color: var(--blue); }
+.option[aria-pressed="true"] { border-color: var(--blue); background: #dfe9ff; box-shadow: inset 0 0 0 1px var(--blue); }
+.slots { display: grid; gap: .5rem; align-content: start; padding: .8rem; border-radius: 14px; background: #dfe7f6; min-height: 4.4rem; }
+.slots.pool { background: none; padding: 0 .8rem; min-height: 0; }
+.chip { white-space: pre-wrap; padding: .5rem .8rem; }
+.empty { color: var(--muted); align-self: center; padding: .55rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .7rem; }
+.hint { color: var(--muted); }
+
+.feedback:empty { display: none; }
+.feedback { display: grid; gap: .5rem; border-radius: 14px; padding: 1rem 1.15rem; min-width: 0; }
+.feedback.good { background: var(--good-bg); }
+.feedback.bad { background: var(--bad-bg); }
+.feedback.good strong { color: var(--good); }
+.feedback.bad strong { color: var(--bad); }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+.primary, .secondary { border-radius: 14px; font-weight: 700; padding: .7rem 1.5rem; }
+.primary { background: var(--blue); color: #fff; border: 0; min-width: 9rem; }
+.primary:hover { background: var(--blue-dark); }
+.primary:disabled { background: #ccd6ea; color: #56637e; }
+.secondary { background: var(--surface); border: 2px solid var(--line); padding: .55rem 1.1rem; }
+.secondary:hover:not(:disabled) { border-color: var(--blue); }
+.secondary:disabled { color: var(--muted); }
+
+.finish { min-height: 90vh; display: grid; align-content: center; justify-items: center; text-align: center; }
+.finish h1 { font-size: 2rem; }
+dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; margin: 2rem 0; }
+dt { color: var(--muted); }
+dd { font-size: 1.7rem; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
