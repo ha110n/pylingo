@@ -15,6 +15,8 @@ python3 -m http.server 8123 --bind 127.0.0.1
 - `data/lessons.json`: Grunden, som alla gör först i tur och ordning.
 - `data/paths.json`: stigarna som öppnas efter Grunden.
 - `js/app.js`: startsidan, övningarna och lektionsflödet.
+- `js/map.js`: världskartan och vägen genom varje stig.
+- `js/art.js`: all grafik, ritad för Pylingo som SVG. En ny stig behöver en byggnad här och en plats i `PLACES` i `js/map.js`.
 - `js/progress.js`: poäng, dagar i rad och klara lektioner, sparat i webbläsaren.
 - `js/runner.js` och `js/py-worker.js`: kör elevens kod i webbläsaren, med stopp efter 5 sekunder.
 - `py/harness.py`: kör och rättar koden och förklarar fel på svenska.
